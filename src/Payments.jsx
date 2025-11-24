@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./Payments.css";
 
@@ -10,6 +10,15 @@ export default function Payments() {
   const total = location.state?.total || 0;
 
   const [step, setStep] = useState("address");
+
+  // ⭐ NEW — Load saved address from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem("userAddress");
+    if (saved) {
+      setAddress(JSON.parse(saved));
+      setStep("summary"); // ⭐ Skip to summary if address exists
+    }
+  }, []);
 
   // Address State
   const [address, setAddress] = useState({
@@ -68,6 +77,21 @@ export default function Payments() {
     );
   };
 
+  // ⭐ NEW — Clear Address Function
+  const clearAddress = () => {
+    setAddress({
+      fullname: "",
+      mobile: "",
+      altmobile: "",
+      street: "",
+      city: "",
+      state: "",
+      pincode: "",
+    });
+
+    localStorage.removeItem("userAddress"); // also remove saved address
+  };
+
   // SAVE ADDRESS
   const saveAddressAndNext = () => {
     if (!address.fullname) return alert("Enter your full name");
@@ -77,6 +101,9 @@ export default function Payments() {
     if (!address.city) return alert("Enter your city");
     if (!address.state) return alert("Enter your state");
     if (!address.pincode) return alert("Enter pincode");
+
+    // ⭐ NEW — Save address to localStorage
+    localStorage.setItem("userAddress", JSON.stringify(address));
 
     setStep("summary");
   };
@@ -113,7 +140,6 @@ export default function Payments() {
             value={address.mobile}
             onChange={handleAddressChange}
             maxLength={10}
-            pattern="\d{10}"
           />
 
           <input
@@ -165,6 +191,7 @@ export default function Payments() {
             📍 Use Current Location
           </button>
 
+         
           <iframe className="map" src={mapSrc} allowFullScreen loading="lazy"></iframe>
 
           <button className="back-btn" onClick={() => navigate("/Cartpage")}>
@@ -178,45 +205,60 @@ export default function Payments() {
       )}
 
       {/* STEP 2: SUMMARY */}
-      {step === "summary" && (
-        <div className="section">
-          <h3>Order Summary</h3>
+{step === "summary" && (
+  <div className="section">
+    <h3>Order Summary</h3>
 
-          <div className="address-box">
-            <h4>Deliver to:</h4>
-            <p>{address.fullname}</p>
-            <p>Mobile: {address.mobile}</p>
-            {address.altmobile && <p>Alternate: {address.altmobile}</p>}
-            <p>{address.street}, {address.city}</p>
-            <p>{address.state} - {address.pincode}</p>
-          </div>
+    <div className="address-box">
+      <h4>Deliver to:</h4>
 
-          {/* FIXED ITEM LOOP HERE */}
-          <div className="payment-items">
-            {items.map((item, index) => (
-              <div key={index} className="payment-card">
-                <img src={item.img} alt={item.name} className="payment-img" />
-                <div>
-                  <h3>{item.name}</h3>
-                  <p>Brand: {item.brand}</p>
-                  <p>Price: ₹{item.price}</p>
-                  <p>Quantity: {item.qty}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <h2 className="payment-total">Total: ₹{total}</h2>
-
-          <button className="back-btn" onClick={() => setStep("address")}>
-            ⬅ Back
-          </button>
-
-          <button className="next-btn" onClick={() => setStep("payment")}>
-            Continue to Payment
-          </button>
-        </div>
+      {/* Hide fields if empty */}
+      {address.fullname && <p>{address.fullname}</p>}
+      {address.mobile && <p>Mobile: {address.mobile}</p>}
+      {address.altmobile && <p>Alternate: {address.altmobile}</p>}
+      {(address.street || address.city) && (
+        <p>{address.street}{address.street && address.city ? ", " : ""}{address.city}</p>
       )}
+      {(address.state || address.pincode) && (
+        <p>{address.state}{address.state && address.pincode ? " - " : ""}{address.pincode}</p>
+      )}
+
+      <button className="add_Edit" onClick={() => setStep("address")}>
+        Edit
+      </button>
+
+      {/* CLEAR ADDRESS BUTTON */}
+      <button className="clear-btn" onClick={clearAddress}>
+        Clear Address
+      </button>
+    </div>
+
+    <div className="payment-items">
+      {items.map((item, index) => (
+        <div key={index} className="payment-card">
+          <img src={item.img} alt={item.name} className="payment-img" />
+          <div>
+            <h3>{item.name}</h3>
+            <p>Brand: {item.brand}</p>
+            <p>Price: ₹{item.price}</p>
+            <p>Quantity: {item.qty}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <h2 className="payment-total">Total: ₹{total}</h2>
+
+    <button className="back-btn" onClick={() => setStep("address")}>
+      ⬅ Back
+    </button>
+
+    <button className="next-btn" onClick={() => setStep("payment")}>
+      Continue to Payment
+    </button>
+  </div>
+)}
+
 
       {/* STEP 3: PAYMENT */}
       {step === "payment" && (
@@ -274,7 +316,7 @@ export default function Payments() {
                 <option>ICICI</option>
                 <option>Axis Bank</option>
                 <option>Andhra Bank</option>
-                 <option>Canera Bank</option>
+                <option>Canera Bank</option>
               </select>
 
               <button className="pay-btn">Pay ₹{total}</button>

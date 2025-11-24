@@ -2,25 +2,27 @@
    MAIN PAGE LAYOUT
 ============================= */
 .payment-page {
-  max-width: 450px;
+  max-width: 500px;
   margin: auto;
-  padding: 20px;
+  
   font-family: Arial, sans-serif;
 }
 
 h2 {
   text-align: center;
-  margin-bottom: 20px;
+  align-items: center;
+  margin-bottom: 10px;
   color: #222;
 }
 
 .section {
-  background: #ffffff;
-  padding: 20px;
+  background: lightblue;
+  padding: 30px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   margin-bottom: 25px;
   width: 80%;
+
  
 }
 
@@ -32,10 +34,11 @@ h2 {
   padding: 12px;
   margin: 8px 0;
   font-size: 15px;
-  border: 1.8px solid #ccc;
+  border: 1.8px solid white;
   border-radius: 8px;
   outline: none;
   transition: 0.3s ease;
+   margin-left: 5px;
 }
 
 .input-box:focus {
@@ -62,13 +65,15 @@ button {
   font-weight: 600;
   border-radius: 8px;
   transition: 0.3s;
-  margin-left: 30px;
+  margin-left: 50px;
+
 }
 
 /* Continue Button */
 .next-btn {
-  background: #27ae60;
+  background: green;
   color: white;
+  width: 60%;
 }
 
 .next-btn:hover {
@@ -79,6 +84,7 @@ button {
 .back-btn {
   background: #d9534f;
   color: white;
+    width: 60%;
 }
 
 .back-btn:hover {
@@ -87,7 +93,7 @@ button {
 
 /* Current Location Button */
 .location-btn {
-  background: white;
+  background: blanchedalmond;
   color: black;
 
   
@@ -96,7 +102,7 @@ button {
 }
 
 .location-btn:hover {
-  background: lightblue;
+  background:rgb(243, 105, 105);
 }
 
 /* Pay Button */
@@ -113,11 +119,12 @@ button {
    MAP
 ============================= */
 .map {
-  width: 80%;
-  height: 250px;
+  width: 100%;
+  height: auto;
   border: none;
   border-radius: 10px;
   margin-top: 15px;
+   
 }
 
 /* =============================
@@ -133,13 +140,40 @@ button {
 
 .address-box h4 {
   margin-bottom: 8px;
-  color: #444;
+  color: black;
 }
 
 .address-box p {
   margin: 3px 0;
   font-size: 14px;
-  color: #555;
+  color: black;
+}
+
+
+.add_Edit {
+  position: absolute;
+    margin-left: 320px;
+   margin-top: -20px;
+  background-color: gray;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.add_Edit:hover {
+  background-color: yellow;
+  color: black;
+}
+
+/* Parent container MUST be relative */
+.address-summary-box {
+  position: relative;
+  padding-bottom: 50px; /* space so button doesn’t overlap text */
 }
 
 /* =============================
@@ -152,38 +186,101 @@ button {
 .payment-card {
   display: flex;
   gap: 15px;
-  border: 1px solid #ddd;
-  padding: 12px;
+  border: 1px solid black;
+  padding: 8px;
   border-radius: 10px;
   margin-bottom: 15px;
   align-items: center;
+  background-color: white;
+ 
 }
 
 .payment-img {
-  width: 80px;
-  height: 80px;
+  width: 120px;
+  height: 140px;
   border-radius: 10px;
   object-fit: cover;
 }
-
-/* =============================
-   PAYMENT OPTIONS
-============================= */
+/* ------------ PAYMENT OPTIONS CONTAINER ------------ */
 .payment-options {
-  margin-top: 15px;
-  font-size: 16px;
+  margin: 15px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: white;
+   border-radius: 10Px;
 }
 
+/* ------------ RADIO LABEL ALIGNMENT ------------ */
 .payment-options label {
-  display: block;
-  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;        /* spacing between radio & text */
   font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.card-form {
-  margin-top: 20px;
+/* ------------ RADIO SIZE ------------ */
+.payment-options input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
 }
+
+/* ------------ CARD / NETBANKING INPUTS ------------ */
+.card-form {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input-box {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ------------ PAYMENT BUTTON ------------ */
+.pay-btn {
+  background: #d4a017; /* Gold */
+  color: #fff;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.3s;
+  width: 50%;
+}
+
+.pay-btn:hover {
+  background: #b98c10;
+}
+
+/* ------------ BACK BUTTON ------------ */
+.back-btn {
+  margin-top: 20px;
+  background: lightcoral;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  width: 50%;
+}
+
+.back-btn:hover {
+  background:red;
+}
+
 
 /* =============================
    TOTAL PRICE
@@ -193,3 +290,24 @@ button {
   margin-top: 20px;
   color: #2c3e50;
 }
+
+
+
+
+
+
+
+
+/* ===================== */
+/* 📱 Mobile Responsive  */
+/* ===================== */
+
+@media (max-width: 600px) {
+  .add_Edit {
+   margin-left: 300px;
+   margin-top: -15px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+

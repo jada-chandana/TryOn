@@ -29,6 +29,7 @@ const products = [
     save: "Save up to 90%",
     rating: 5,
     reviews: 98,
+    
     images: [ball, goldchain1, goldchain2,aspires2], // 👈 multiple images here
   },
   {
