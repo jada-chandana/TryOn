@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
+import { FaShareAlt } from "react-icons/fa";
 import "./HomeItems.css";
 
 import Rednecklace from './assets/rednecklace.webp';
@@ -91,11 +92,10 @@ const Necklace = [
 const Addcart = () => {
     const [likedItems, setLikedItems] = useState([]);
 
-    // Popup states
     const [showPopup, setShowPopup] = useState(false);
     const [popupMessage, setPopupMessage] = useState("");
 
-    // ❤️ Like popup
+    // ❤️ Like toggle
     const toggleLike = (id, name) => {
         if (likedItems.includes(id)) {
             setLikedItems(likedItems.filter((i) => i !== id));
@@ -107,10 +107,24 @@ const Addcart = () => {
 
         setShowPopup(true);
 
-        // Auto close popup in 1 seconds
         setTimeout(() => {
             setShowPopup(false);
         }, 1000);
+    };
+
+    // 🔗 Share product
+    const shareProduct = (item) => {
+        if (navigator.share) {
+            navigator.share({
+                title: item.name,
+                text: "Check this product!",
+                url: window.location.href
+            })
+                .then(() => console.log("Shared successfully"))
+                .catch((error) => console.log("Share failed:", error));
+        } else {
+            alert("Sharing not supported on this device/browser.");
+        }
     };
 
     // 🛒 Add to cart
@@ -142,11 +156,16 @@ const Addcart = () => {
                 {Necklace.map((item) => (
                     <li key={item.id} className="product-item">
 
-                        {/* Heart Like Button */}
+                        {/* ❤️ Like Button */}
                         <div className="heart" onClick={() => toggleLike(item.id, item.name)}>
                             {likedItems.includes(item.id)
                                 ? <FaHeart className="heart filled" />
                                 : <FaRegHeart className="heart outlined" />}
+                        </div>
+
+                        {/* 🔗 Share Button BELOW Heart */}
+                        <div className="share-btn" onClick={() => shareProduct(item)}>
+                            <FaShareAlt className="share-icon" />
                         </div>
 
                         <img src={item.image} alt={item.name} />
@@ -163,10 +182,10 @@ const Addcart = () => {
                         </div>
 
                     </li>
-
                 ))}
             </ul>
-            {/* ⭐ Display Payments Image Here */}
+
+            {/* ⭐ Payments Image */}
             <div className="payments-container">
                 <img src={Payments} alt="Payments Accepted" className="payments-img" />
             </div>
@@ -178,7 +197,6 @@ const Addcart = () => {
                         <p>{popupMessage}</p>
                     </div>
                 </div>
-
             )}
         </>
     );

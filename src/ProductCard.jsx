@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaHeart, FaStar } from "react-icons/fa";
 import { FiShare2 } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
+import { FaShareAlt } from "react-icons/fa";
 import "./ProductCard.css";
 
 function ProductCard({ product }) {
@@ -102,21 +103,15 @@ function ProductCard({ product }) {
           }}
         />
 
-        {/* 🔗 Share Button */}
-        <button
-          className="share-button"
-          onClick={(e) => {
-            e.stopPropagation();
-            handleShare();
-          }}
-        >
-          <FiShare2 className="share-icon" />
-        </button>
+        {/* 🔗 Share Button BELOW Heart */}
+        <div className="share-btn" onClick={() => shareProduct(item)}>
+          <FaShareAlt className="share-icon" />
+        </div>
 
         {/* ❤️ Popup message */}
         {showPopup && (
           <div className="popup-message">
-            {liked ? "Liked this ❤️" : "You unliked this 💔"}
+            {liked ? "Liked ❤️" : "unliked 💔"}
           </div>
         )}
       </div>

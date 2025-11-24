@@ -1,7 +1,7 @@
 /* 🌟 Overall Page Layout */
 .pd-page {
   background-color: #fafafa;
-  padding: 60px ;
+  padding: 60px;
   display: flex;
   justify-content: center;
   min-height: 100vh;
@@ -47,14 +47,18 @@
 .pd-media {
   text-align: center;
 }
+
 .pd-image {
   width: 100%;
-  height: 700px; /* increased from 600px */
-  object-fit: contain; /* changed from cover to contain */
+  height: 700px;
+  /* increased from 600px */
+  object-fit: contain;
+  /* changed from cover to contain */
   border-radius: 14px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.4s ease;
-  background-color: #fff; /* prevents black bars if aspect ratio differs */
+  background-color: #fff;
+  /* prevents black bars if aspect ratio differs */
 }
 
 
@@ -129,7 +133,7 @@
 }
 
 .pd-discount {
-  color:red;
+  color: red;
   font-size: 15px;
   text-decoration: line-through;
   margin-left: 6px;
@@ -142,8 +146,7 @@
   gap: 12px;
 }
 
-.pd-like,
-.pd-share {
+.pd-like {
   background: #f3f3f3;
   border: none;
   border-radius: 50%;
@@ -153,8 +156,7 @@
   transition: all 0.3s ease;
 }
 
-.pd-like:hover,
-.pd-share:hover {
+.pd-like:hover {
   background: #e63946;
   color: #fff;
   transform: scale(1.1);
@@ -179,6 +181,28 @@
   cursor: pointer;
   font-size: 20px;
   transition: color 0.3s ease;
+}
+
+/* Share button below heart */
+.share-btn {
+  position: absolute;
+  top: 50px;
+  /* Adjust for perfect placement */
+  right: 10px;
+  cursor: pointer;
+  margin-right: 20px;
+  margin-top: 5px;
+}
+
+.share-icon {
+  font-size: 20px;
+  color: #1cca76;
+  transition: 0.3s ease;
+}
+
+.share-icon:hover {
+  color: black;
+  transform: scale(1.2);
 }
 
 .pd-star.filled {

@@ -61,6 +61,46 @@
   height: auto;
 }
 
+/* Share button below heart */
+.share-btn {
+  position: absolute;
+  top: 50px;
+  /* Adjust for perfect placement */
+  right: 10px;
+  cursor: pointer;
+  margin-right: 20px;
+  margin-top: 5px;
+}
+
+.share-icon {
+  font-size: 20px;
+  color: #1cca76;
+  transition: 0.3s ease;
+}
+
+.share-icon:hover {
+  color: black;
+  transform: scale(1.2);
+}
+
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .payments-img {
+    max-width: 95%;
+    margin: 10px auto;
+    /* spacing + center */
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  .payments-img {
+    max-width: 98%;
+    margin: 8px auto;
+  }
+}
+
 /* 
 .heart:hover {
   transform: scale(1.2);
