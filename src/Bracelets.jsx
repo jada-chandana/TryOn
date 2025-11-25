@@ -14,6 +14,8 @@ import Bracelets5 from "../src/images/Bracelets5.jpg";
 import Bracelets6 from "../src/images/Bracelets6.jpg";
 import aspires1 from "../src/images/aspires1.png";
 
+import Payments from './images/payments accepted.PNG';
+
 
 
 
@@ -51,8 +53,8 @@ function Bracelets() {
         <h3>💰 Secure Payments via BHIM UPI</h3>
         <p>Pay easily using any UPI app like PhonePe, Google Pay, or Paytm.</p>
 
-        <div className="upi-logos">
-          <img src="/src/images/payments accepted.PNG" alt="BHIM UPI" />
+        <div className="payments-container">
+          <img src={Payments} alt="Payments Accepted" className="payments-img" />
         </div>
 
         <p className="upi-id">Our UPI ID: <strong>glowgems@upi</strong></p>

@@ -11,16 +11,16 @@ export default function Payments() {
 
   const [step, setStep] = useState("address");
 
-  // ⭐ NEW — Load saved address from localStorage
+  // ⭐ Load saved address
   useEffect(() => {
     const saved = localStorage.getItem("userAddress");
     if (saved) {
       setAddress(JSON.parse(saved));
-      setStep("summary"); // ⭐ Skip to summary if address exists
+      setStep("summary");
     }
   }, []);
 
-  // Address State
+  // ⭐ Address state
   const [address, setAddress] = useState({
     fullname: "",
     mobile: "",
@@ -42,7 +42,7 @@ export default function Payments() {
     });
   };
 
-  // 📌 USE CURRENT LOCATION
+  // ⭐ USE CURRENT LOCATION
   const fillCurrentLocation = () => {
     if (!navigator.geolocation) {
       alert("Geolocation is not supported by your browser");
@@ -77,7 +77,7 @@ export default function Payments() {
     );
   };
 
-  // ⭐ NEW — Clear Address Function
+  // ⭐ Clear Address
   const clearAddress = () => {
     setAddress({
       fullname: "",
@@ -89,10 +89,10 @@ export default function Payments() {
       pincode: "",
     });
 
-    localStorage.removeItem("userAddress"); // also remove saved address
+    localStorage.removeItem("userAddress");
   };
 
-  // SAVE ADDRESS
+  // ⭐ Save Address
   const saveAddressAndNext = () => {
     if (!address.fullname) return alert("Enter your full name");
     if (!/^\d{10}$/.test(address.mobile))
@@ -102,7 +102,6 @@ export default function Payments() {
     if (!address.state) return alert("Enter your state");
     if (!address.pincode) return alert("Enter pincode");
 
-    // ⭐ NEW — Save address to localStorage
     localStorage.setItem("userAddress", JSON.stringify(address));
 
     setStep("summary");
@@ -191,7 +190,6 @@ export default function Payments() {
             📍 Use Current Location
           </button>
 
-         
           <iframe className="map" src={mapSrc} allowFullScreen loading="lazy"></iframe>
 
           <button className="back-btn" onClick={() => navigate("/Cartpage")}>
@@ -205,60 +203,83 @@ export default function Payments() {
       )}
 
       {/* STEP 2: SUMMARY */}
-{step === "summary" && (
-  <div className="section">
-    <h3>Order Summary</h3>
+      {step === "summary" && (
+        <div className="section">
+          <h3>Order Summary</h3>
 
-    <div className="address-box">
-      <h4>Deliver to:</h4>
+          <div className="address-box">
+            <h4>Deliver to:</h4>
 
-      {/* Hide fields if empty */}
-      {address.fullname && <p>{address.fullname}</p>}
-      {address.mobile && <p>Mobile: {address.mobile}</p>}
-      {address.altmobile && <p>Alternate: {address.altmobile}</p>}
-      {(address.street || address.city) && (
-        <p>{address.street}{address.street && address.city ? ", " : ""}{address.city}</p>
-      )}
-      {(address.state || address.pincode) && (
-        <p>{address.state}{address.state && address.pincode ? " - " : ""}{address.pincode}</p>
-      )}
+            {address.fullname && <p>{address.fullname}</p>}
+            {address.mobile && <p>Mobile: {address.mobile}</p>}
+            {address.altmobile && <p>Alternate: {address.altmobile}</p>}
+            {(address.street || address.city) && (
+              <p>
+                {address.street}
+                {address.street && address.city ? ", " : ""}
+                {address.city}
+              </p>
+            )}
+            {(address.state || address.pincode) && (
+              <p>
+                {address.state}
+                {address.state && address.pincode ? " - " : ""}
+                {address.pincode}
+              </p>
+            )}
 
-      <button className="add_Edit" onClick={() => setStep("address")}>
-        Edit
-      </button>
+            <button className="add_Edit" onClick={() => setStep("address")}>
+              Edit
+            </button>
 
-      {/* CLEAR ADDRESS BUTTON */}
-      <button className="clear-btn" onClick={clearAddress}>
-        Clear Address
-      </button>
-    </div>
-
-    <div className="payment-items">
-      {items.map((item, index) => (
-        <div key={index} className="payment-card">
-          <img src={item.img} alt={item.name} className="payment-img" />
-          <div>
-            <h3>{item.name}</h3>
-            <p>Brand: {item.brand}</p>
-            <p>Price: ₹{item.price}</p>
-            <p>Quantity: {item.qty}</p>
+            <button className="clear-btn" onClick={clearAddress}>
+              Clear Address
+            </button>
           </div>
+
+          <div className="payment-items">
+            {items.map((item, index) => (
+              <div key={index} className="payment-card">
+                <img src={item.img} alt={item.name} className="payment-img" />
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>Brand: {item.brand}</p>
+                  <p>Price: ₹{item.price}</p>
+                  <p>Quantity: {item.qty}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <h2 className="payment-total">Total: ₹{total}</h2>
+
+          <button className="back-btn" onClick={() => setStep("address")}>
+            ⬅ Back
+          </button>
+
+          {/* ⭐ IMPORTANT — Updated Address Check Added */}
+          <button
+            className="next-btn"
+            onClick={() => {
+              if (
+                !address.fullname ||
+                !address.mobile ||
+                !address.street ||
+                !address.city ||
+                !address.state ||
+                !address.pincode
+              ) {
+                alert("Please fill your address before proceeding.");
+                setStep("address"); // redirect to address
+                return;
+              }
+              setStep("payment");
+            }}
+          >
+            Continue to Payment
+          </button>
         </div>
-      ))}
-    </div>
-
-    <h2 className="payment-total">Total: ₹{total}</h2>
-
-    <button className="back-btn" onClick={() => setStep("address")}>
-      ⬅ Back
-    </button>
-
-    <button className="next-btn" onClick={() => setStep("payment")}>
-      Continue to Payment
-    </button>
-  </div>
-)}
-
+      )}
 
       {/* STEP 3: PAYMENT */}
       {step === "payment" && (

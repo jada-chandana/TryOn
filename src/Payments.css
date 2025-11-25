@@ -22,6 +22,7 @@ h2 {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   margin-bottom: 25px;
   width: 80%;
+  margin-left: 1px;
 
  
 }
@@ -52,28 +53,32 @@ h2 {
 button {
   cursor: pointer;
 }
-
 .next-btn,
 .back-btn,
 .location-btn,
 .pay-btn {
-  width: 65%;
+  display: inline-block;   /* Forces vertical stacking */
+  width: 30%;
   padding: 12px;
   margin-top: 12px;
+  margin-left: 0;   /* Remove side spacing */
   border: none;
   font-size: 16px;
   font-weight: 600;
   border-radius: 8px;
   transition: 0.3s;
-  margin-left: 50px;
-
+  margin-right: 8px;
+  
 }
+
 
 /* Continue Button */
 .next-btn {
   background: green;
   color: white;
-  width: 60%;
+  width: 55%;
+  height: 45px;
+
 }
 
 .next-btn:hover {
@@ -84,7 +89,8 @@ button {
 .back-btn {
   background: #d9534f;
   color: white;
-    width: 60%;
+   width: 40%;
+ 
 }
 
 .back-btn:hover {
@@ -95,10 +101,9 @@ button {
 .location-btn {
   background: blanchedalmond;
   color: black;
-
-  
-
- 
+  width: 65%;
+  margin-left: 50px;
+  margin-bottom: -20px;
 }
 
 .location-btn:hover {
@@ -135,7 +140,7 @@ button {
   padding: 15px;
   border-left: 5px solid #f39c12;
   border-radius: 8px;
-  margin-top: 10px;
+
 }
 
 .address-box h4 {
@@ -152,8 +157,8 @@ button {
 
 .add_Edit {
   position: absolute;
-    margin-left: 320px;
-   margin-top: -20px;
+    margin-left: 300px;
+   margin-top: 0px;
   background-color: gray;
   color: white;
   border: none;
@@ -258,6 +263,9 @@ button {
   width: 100%;
   transition: 0.3s;
   width: 50%;
+  display: inline-block;
+  margin-left: 200px;
+
 }
 
 .pay-btn:hover {
@@ -265,17 +273,7 @@ button {
 }
 
 /* ------------ BACK BUTTON ------------ */
-.back-btn {
-  margin-top: 20px;
-  background: lightcoral;
-  padding: 8px 14px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  width: 50%;
-}
+
 
 .back-btn:hover {
   background:red;
@@ -298,16 +296,37 @@ button {
 
 
 
-/* ===================== */
-/* 📱 Mobile Responsive  */
-/* ===================== */
+/* ========================= */
+/* 📱 Mobile Responsive CSS  */
+/* ========================= */
 
+/* Large Mobile (Max 600px) */
 @media (max-width: 600px) {
   .add_Edit {
-   margin-left: 300px;
-   margin-top: -15px;
+    margin-left: 150px;
+    margin-top: 5px;
     padding: 6px 10px;
     font-size: 12px;
+  }
+}
+
+/* Medium Mobile (Max 480px) */
+@media (max-width: 480px) {
+  .add_Edit {
+    margin-left: 270px;
+    margin-top: 5px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+
+/* Small Mobile (Max 360px) */
+@media (max-width: 360px) {
+  .add_Edit {
+    margin-left: 170px;
+    margin-top: 5px;
+    padding: 6px 8px;
+    font-size: 10px;
   }
 }
 
