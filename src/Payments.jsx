@@ -193,11 +193,10 @@ export default function Payments() {
           <iframe className="map" src={mapSrc} allowFullScreen loading="lazy"></iframe>
 
           <button className="back-btn" onClick={() => navigate("/Cartpage")}>
-            ⬅ Back to Cart
+            Back To Cart
           </button>
 
-          <button className="next-btn" onClick={saveAddressAndNext}>
-            Continue to Summary
+          <button className="next-btn" onClick={saveAddressAndNext}>Continue ➜
           </button>
         </div>
       )}
@@ -351,7 +350,7 @@ export default function Payments() {
             </div>
           )}
 
-          <button className="back-btn" onClick={() => setStep("summary")}>
+          <button className="back-btn1" onClick={() => setStep("summary")}>
             ⬅ Back
           </button>
         </div>
