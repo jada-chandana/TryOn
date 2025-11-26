@@ -9,6 +9,7 @@
   align-items: center;
   background: linear-gradient(to bottom right, #fdfdfd, #f5f3e8);
   padding: 20px;
+  margin-top: -60px;
 }
 
 /* ===========================
@@ -192,5 +193,98 @@ input:focus {
 
   .save-btn {
     width: 80%;
+  }
+}
+
+/* ============================
+   MOBILE RESPONSIVE FIXES
+   ============================ */
+
+/* Tablet & Mobile (<= 768px) */
+@media (max-width: 768px) {
+
+  .profile-container {
+    padding: 10px;
+  }
+
+  .profile-card {
+    width: 90% !important;
+    padding: 15px !important;
+  }
+
+  .form-section {
+    width: 90% !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .fields {
+    width: 100% !important;
+  }
+
+  .phone-input {
+    width: 100% !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .phone-input input {
+    width: 100% !important;
+  }
+
+  .country-code {
+    margin-left: 0 !important;
+  }
+
+  .phones {
+    margin-left: 0 !important;
+  }
+
+  .mail-data {
+    width: 90% !important;
+  }
+
+  .passwrd {
+    margin-top: 30px !important;
+    /* reduce gap */
+    gap: 8px
+  }
+
+  .confirm-purpose {
+    margin-top: 5px
+  }
+
+  .save-btn {
+    width: 40% !important;
+    margin-top: 15px;
+  }
+}
+
+
+/* Small Phones (<= 480px) */
+@media (max-width: 480px) {
+
+  .logo {
+    width: 70px !important;
+    margin-top: 20px;
+  }
+
+  .brand-name {
+    font-size: 16px !important;
+  }
+
+  .field label {
+    font-size: 14px !important;
+  }
+
+  input {
+    font-size: 14px !important;
+    padding: 8px !important;
+  }
+
+  .save-btn {
+    font-size: 15px !important;
+    padding: 10px !important;
   }
 }

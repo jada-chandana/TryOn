@@ -1,26 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import Marque from './assets/marque.png';
-import Bannerimage from './assets/Luxury2.png';
-import Bannerimage1 from './assets/Luxury1.png';
-import Bannerimage2 from './assets/Luxury3.png';
+import Bannerimage from './images/Luxury4.png';
+import Bannerimage1 from './images/Luxury1.png';
+import Bannerimage2 from './images/Luxury2.png';
+import Bannerimage3 from './images/Luxury3.png'
 import Banner1 from './assets/Aspire1.webp';
 import Banner2 from './assets/aspire2.webp';
 import Banner3 from './assets/aspire3.webp';
-import MobileImage from './images/Mobileview.png';
-import MobileImage1 from './images/Mobileview1.png';
+import MobileImage from './images/Mobileview1.png';
+import MobileImage1 from './images/Mobileview.png';
 import MobileImage2 from './images/Mobileview2.png';
+// import MobileImage3 from './images/Mobileview3.png';
 import './Home.css';
 import PopUp from './PopUp';
 import Navbar from './Navbar';
 import WhatsappButton from './WhatsappButton';
 
- 
 export const Home = () => {
   // Desktop slider images
   const desktopImages = [
     { Image: Bannerimage },
     { Image: Bannerimage1 },
     { Image: Bannerimage2 },
+    { Image: Bannerimage3 }
+
   ];
 
   // Mobile slider images (same image 3 times)
@@ -28,6 +31,7 @@ export const Home = () => {
     { Image: MobileImage },
     { Image: MobileImage1 },
     { Image: MobileImage2 },
+    // { Image: MobileImage3 }
   ];
 
   const [current, setCurrent] = useState(0);
@@ -87,8 +91,8 @@ export const Home = () => {
         <img src={Banner2} alt="Product 2" />
         <img src={Banner3} alt="Product 3" />
       </div>
-               
-              <WhatsappButton />
+
+      <WhatsappButton />
 
       <div className="marquee-container">
         <marquee behavior="scroll" direction="left" scrollamount="9" className="marquee-text">
