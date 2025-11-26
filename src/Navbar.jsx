@@ -7,7 +7,7 @@ import {
   IoClose,
 } from "react-icons/io5";
 import { FaUser, FaShoppingCart } from "react-icons/fa";
-import logo from "../src/images/logo2.webp";
+import logo from "./images/Brandstorelogo.webp";
 import "./Navbar.css";
 
 const Navbar = () => {

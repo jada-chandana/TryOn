@@ -132,7 +132,7 @@ export default function Login() {
 
           {/* Password */}
           <div className="passwrd">
-            <div className="confirm-purpose">
+            <div className="password">
               <label>Password:</label>
               <input
                 type="password"
