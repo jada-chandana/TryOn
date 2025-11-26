@@ -55,8 +55,8 @@ button {
 }
 .next-btn,
 .back-btn,
-.location-btn,
-.pay-btn {
+.location-btn
+ {
   display: inline-block;   /* Forces vertical stacking */
   width: 30%;
   padding: 12px;
@@ -67,7 +67,7 @@ button {
   font-weight: 600;
   border-radius: 8px;
   transition: 0.3s;
-  margin-right: 8px;
+  margin-right: 5px;
   
 }
 
@@ -110,15 +110,6 @@ button {
   background:rgb(243, 105, 105);
 }
 
-/* Pay Button */
-.pay-btn {
-  background: #f39c12;
-  color: white;
-}
-
-.pay-btn:hover {
-  background: #d68910;
-}
 
 /* =============================
    MAP
@@ -157,7 +148,7 @@ button {
 
 .add_Edit {
   position: absolute;
-    margin-left: 300px;
+    margin-left: 280px;
    margin-top: 0px;
   background-color: gray;
   color: white;
@@ -197,6 +188,7 @@ button {
   margin-bottom: 15px;
   align-items: center;
   background-color: white;
+
  
 }
 
@@ -211,9 +203,11 @@ button {
   margin: 15px 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 20px;
   background-color: white;
    border-radius: 10Px;
+   padding: 10PX;
+
 }
 
 /* ------------ RADIO LABEL ALIGNMENT ------------ */
@@ -224,12 +218,13 @@ button {
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+
 }
 
 /* ------------ RADIO SIZE ------------ */
 .payment-options input[type="radio"] {
-  width: 18px;
-  height: 18px;
+  width: 32px;
+  height: 20px;
   cursor: pointer;
 }
 
@@ -250,34 +245,6 @@ button {
   box-sizing: border-box;
 }
 
-/* ------------ PAYMENT BUTTON ------------ */
-.pay-btn {
-  background: #d4a017; /* Gold */
-  color: #fff;
-  padding: 10px 15px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  width: 100%;
-  transition: 0.3s;
-  width: 50%;
-  display: inline-block;
-  margin-left: 200px;
-
-}
-
-.pay-btn:hover {
-  background: #b98c10;
-}
-
-/* ------------ BACK BUTTON ------------ */
-
-
-.back-btn:hover {
-  background:red;
-}
 
 
 /* =============================
@@ -290,6 +257,52 @@ button {
 }
 
 
+.back-btn1,
+.pay-btn {
+ 
+  display: inline-block;   /* Forces vertical stacking */
+  width: 30%;
+  padding: 12px;
+  margin-top: 12px;
+  margin-left: 0;   /* Remove side spacing */
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: 0.3s;
+  margin-right: 25px;
+  
+  
+
+
+}
+
+/* Back Button */
+.back-btn1 {
+  background: #d9534f;
+  color: white;
+  margin-left: 0px;
+  margin-top: 20px;
+   
+    
+}
+
+.back-btn1:hover {
+  background: #c9302c;
+}
+
+/* Pay / Confirm Order Button */
+.pay-btn {
+  background: dodgerblue;
+  color: white;
+  margin-left: 200px;
+  margin-bottom: -65px;
+  width: 40%;
+}
+
+.pay-btn:hover {
+  background: #1b66c9;
+}
 
 
 
@@ -303,7 +316,7 @@ button {
 /* Large Mobile (Max 600px) */
 @media (max-width: 600px) {
   .add_Edit {
-    margin-left: 150px;
+
     margin-top: 5px;
     padding: 6px 10px;
     font-size: 12px;
@@ -313,7 +326,7 @@ button {
 /* Medium Mobile (Max 480px) */
 @media (max-width: 480px) {
   .add_Edit {
-    margin-left: 270px;
+    margin-left: 240px;
     margin-top: 5px;
     padding: 6px 10px;
     font-size: 11px;
@@ -323,7 +336,7 @@ button {
 /* Small Mobile (Max 360px) */
 @media (max-width: 360px) {
   .add_Edit {
-    margin-left: 170px;
+    margin-left: 100px;
     margin-top: 5px;
     padding: 6px 8px;
     font-size: 10px;
