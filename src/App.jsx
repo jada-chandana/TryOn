@@ -16,8 +16,10 @@ import OffersPage from "./Offerspage";
 import Notifications from "./Notifications";
 import Tracking from "./Trackingpage";
 import Payments from "./Payments";   // Added from your merge
+import ContactUs from "./ContactUs";
 
 import "./App.css";
+
 
 function App() {
   return (
@@ -39,6 +41,7 @@ function App() {
           <Route path="/product/:id" element={<ProductDetails />} />
           <Route path="/Bracelets" element={<Bracelets />} />
           <Route path="/Cartpage" element={<Cartpage />} />
+          <Route path="/ContactUs" element={<ContactUs />} />
 
           {/* Offers */}
           <Route path="/offers1" element={<OffersPage />} />
@@ -47,7 +50,7 @@ function App() {
           <Route path="/Notifications" element={<Notifications />} />
 
           {/* Tracking */}
-         
+
           <Route path="/TrackOrder" element={<Tracking />} /> {/* optional alias */}
 
           {/* Payments */}
