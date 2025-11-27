@@ -1,9 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import Marque from './assets/marque.png';
+<<<<<<< HEAD
 import Bannerimage from './images/Luxury4.png';
 import Bannerimage1 from './images/Luxury1.png';
 import Bannerimage2 from './images/Luxury2.png';
 import Bannerimage3 from './images/Luxury3.png'
+=======
+import Bannerimage4 from './assets/Luxury4.png';
+import Bannerimage1 from './assets/Luxury1.png';
+import Bannerimage2 from './assets/Luxury2.png';
+import Bannerimage3 from './assets/Luxury3.png';
+>>>>>>> sandeepATS
 import Banner1 from './assets/Aspire1.webp';
 import Banner2 from './assets/aspire2.webp';
 import Banner3 from './assets/aspire3.webp';
@@ -19,11 +26,15 @@ import WhatsappButton from './WhatsappButton';
 export const Home = () => {
   // Desktop slider images
   const desktopImages = [
-    { Image: Bannerimage },
+    { Image: Bannerimage4 },
     { Image: Bannerimage1 },
     { Image: Bannerimage2 },
+<<<<<<< HEAD
     { Image: Bannerimage3 }
 
+=======
+    {Image:Bannerimage3},
+>>>>>>> sandeepATS
   ];
 
   // Mobile slider images (same image 3 times)

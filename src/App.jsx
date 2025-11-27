@@ -16,9 +16,11 @@ import OffersPage from "./Offerspage";
 import Notifications from "./Notifications";
 import Tracking from "./Trackingpage";
 import Payments from "./Payments";   // Added from your merge
+import ContactUs from "./ContactUs";
 
 import "./App.css";
 import { ContactUs } from "./ContactUs";
+
 
 function App() {
   return (
