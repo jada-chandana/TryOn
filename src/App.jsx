@@ -19,7 +19,7 @@ import Payments from "./Payments";   // Added from your merge
 import ContactUs from "./ContactUs";
 
 import "./App.css";
-import { ContactUs } from "./ContactUs";
+
 
 
 function App() {

@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Marque from './assets/marque.png';
 import Bannerimage from './images/Luxury4.png';
-import Bannerimage1 from './images/Luxury1.png';
-import Bannerimage2 from './images/Luxury2.png';
-import Bannerimage3 from './images/Luxury3.png'
+
 import Bannerimage4 from './assets/Luxury4.png';
 import Bannerimage1 from './assets/Luxury1.png';
 import Bannerimage2 from './assets/Luxury2.png';
