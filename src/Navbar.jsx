@@ -56,7 +56,7 @@ const Navbar = () => {
           <NavLink to="/Bracelets" onClick={() => setMenuOpen(false)}>Bracelets</NavLink>
           <NavLink to="/Earrings" onClick={() => setMenuOpen(false)}>Earrings</NavLink>
           <NavLink to="/About" onClick={() => setMenuOpen(false)}>AboutUs</NavLink>
-          <NavLink to="/ContactUs" onClick={() => setMenuOpen(false)}>ContactUs</NavLink>
+          <NavLink to="/Contact" onClick={() => setMenuOpen(false)}>ContactUs</NavLink>
           <NavLink to="/TrackOrder" onClick={() => setMenuOpen(false)}>TrackOrder</NavLink>
         </div>
 
