@@ -19,8 +19,12 @@ import Payments from "./Payments";   // Added from your merge
 import ContactUs from "./ContactUs";
 
 import "./App.css";
+<<<<<<< HEAD
 
 
+=======
+import  {ContactUs } from "./ContactUs";
+>>>>>>> mastan
 
 function App() {
   return (
