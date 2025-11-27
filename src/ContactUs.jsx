@@ -2,12 +2,9 @@ import React from 'react'
 import Contactlogo from './images/Contactlogo.webp';
 import './ContactUs.css';
 
-<<<<<<< HEAD
 
-export const ContactUs = () => {
-=======
  const ContactUs = () => {
->>>>>>> sandeepATS
+
     return (
         <>
             <div className='main-img'>
@@ -157,11 +154,6 @@ export const ContactUs = () => {
                 </div>
             </div>
 
-<<<<<<< HEAD
-=======
-
-
->>>>>>> sandeepATS
             <link
                 rel="stylesheet"
                 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -170,7 +162,6 @@ export const ContactUs = () => {
         </>
     )
 }
-<<<<<<< HEAD
-=======
+
 export default ContactUs;
->>>>>>> sandeepATS
+
