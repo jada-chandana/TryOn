@@ -24,7 +24,7 @@ const products = [
 
 ];
 
-function Necklaces() {
+function Rings() {
   const [cart, setCart] = useState([]);
 
   const addToCart = (product) => {
@@ -60,4 +60,4 @@ function Necklaces() {
   );
 }
 
-export default Necklaces;
+export default Rings;

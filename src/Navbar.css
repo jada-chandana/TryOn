@@ -154,9 +154,9 @@ nav a.active {
   }
 
   .cart-count {
-    top: -4px;
+    top: -6px;
     /* adjust to visible */
-    right: -4px;
+    right: -8px;
     padding: 0 5px;
     height: 15px;
     line-height: 15px;
@@ -167,9 +167,19 @@ nav a.active {
 /* Very small screens */
 @media (max-width: 480px) {
   .cart-count {
-    top: -2px;
-    right: -2px;
-  }
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #e63946;
+  color: #fff;
+  padding: 0 6px;
+  height: 16px;
+  line-height: 16px;
+  font-size: 12px;
+  border-radius: 999px;
+  z-index: 999;
+
+}
 }
 
 
@@ -289,12 +299,5 @@ nav a.active {
     padding: 10px 12px;
   }
 
-  .cart-count {
-    top: 4px;
-    right: 6px;
-    font-size: 10px;
-    min-width: 10px;
-    height: 1px;
-    line-height: 8px;
-  }
+
 }

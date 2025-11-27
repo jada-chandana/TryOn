@@ -4,6 +4,7 @@
   background-color: #f9f9f9;
   min-height: 100vh;
   font-family: "Poppins", sans-serif;
+
 }
 
 /* 🛒 Heading */
@@ -117,22 +118,6 @@ transition: background 0.3s ease;
   color: #333;
 }
 
-/* ❌ Remove button */
-.remove-btn {
-  margin-top: 8px;
-  background: tomato;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 14px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  transition: background 0.3s ease;
-}
-
-.remove-btn:hover {
-  background: #d63333;
-}
 
 /* 💰 Cart summary (bottom total) */
 .cart-summary {
@@ -186,7 +171,8 @@ transition: background 0.3s ease;
   border-radius: 6px;
   cursor: pointer;
   transition: 0.3s ease;
-  height: 30px;
+ 
+   margin-left: 35px;
 }
 
 .remove-btn:hover {
@@ -198,22 +184,46 @@ transition: background 0.3s ease;
   background: #d4a017;
   color: white;
   border: none;
-  padding: 8px 16px;
+  padding: 10px 20px;
   font-size: 14px;
   font-weight: 600;
   border-radius: 6px;
   cursor: pointer;
   transition: 0.3s ease;
+  
+  
 }
 
+/* Hover */
 .payment-btn:hover {
   background: #b88a12;
   transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(212, 160, 23, 0.4);
 }
 
+/* Active */
 .payment-btn:active {
   transform: scale(0.96);
+}
+
+/* 📱 Mobile Responsive (phones & small screens) */
+@media (max-width: 480px) {
+  .payment-btn {
+    width: 90%;         /* Full width button */
+    font-size: 14px;
+    padding: 12px 0;
+    border-radius: 8px;
+    text-align: center;
+  }
+}
+
+/* 📲 Tablet */
+@media (max-width: 768px) {
+  .payment-btn {
+    width: 60%;
+    font-size: 15px;
+    padding: 12px 0;
+  }
 }
 
 

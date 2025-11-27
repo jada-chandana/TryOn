@@ -18,7 +18,7 @@ import Tracking from "./Trackingpage";
 import Payments from "./Payments";   // Added from your merge
 
 import "./App.css";
-import { ContactUs } from "./ContactUs";
+import  {ContactUs } from "./ContactUs";
 
 function App() {
   return (
