@@ -17,14 +17,12 @@ import Notifications from "./Notifications";
 import Tracking from "./Trackingpage";
 import Payments from "./Payments";   // Added from your merge
 import ContactUs from "./ContactUs";
-
+import Footer from './Footer';
+import FAQsPage from './Faqs';
 import "./App.css";
-<<<<<<< HEAD
 
 
-=======
-import  {ContactUs } from "./ContactUs";
->>>>>>> mastan
+
 
 function App() {
   return (
@@ -60,6 +58,7 @@ function App() {
 
           {/* Payments */}
           <Route path="/Payments" element={<Payments />} />
+          <Route path="/Faqs" element={<FAQsPage />} />
 
           {/* Home Page */}
           <Route
@@ -84,6 +83,7 @@ function App() {
           />
 
         </Routes>
+        <Footer />
       </Router>
     </>
   );
