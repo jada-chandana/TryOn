@@ -15,23 +15,20 @@ import HomeItems from "./HomeItems";
 import OffersPage from "./Offerspage";
 import Notifications from "./Notifications";
 import Tracking from "./Trackingpage";
-import Payments from "./Payments";   // Added from your merge
-import ContactUs from "./ContactUs";
+import Payments from "./Payments";
+import ContactUs from "./ContactUs"; 
 import Footer from './Footer';
 import FAQsPage from './Faqs';
 import "./App.css";
-
 
 function App() {
   return (
     <>
       <Router>
-
         <Component />
         <Navbar />
 
         <Routes>
-
           {/* Main Routes */}
           <Route path="/ProductCard" element={<ProductCard />} />
           <Route path="/Login" element={<Login />} />
@@ -51,14 +48,15 @@ function App() {
           <Route path="/Notifications" element={<Notifications />} />
 
           {/* Tracking */}
-
-          <Route path="/TrackOrder" element={<Tracking />} /> {/* optional alias */}
+          <Route path="/TrackOrder" element={<Tracking />} />
 
           {/* Payments */}
           <Route path="/Payments" element={<Payments />} />
+
+          {/* FAQs */}
           <Route path="/Faqs" element={<FAQsPage />} />
 
-          {/* Home Page */}
+          {/* Home */}
           <Route
             path="/Home"
             element={
@@ -69,7 +67,7 @@ function App() {
             }
           />
 
-          {/* Default Landing Page */}
+          {/* Default */}
           <Route
             path="/"
             element={
@@ -79,8 +77,8 @@ function App() {
               </>
             }
           />
-
         </Routes>
+
         <Footer />
       </Router>
     </>
