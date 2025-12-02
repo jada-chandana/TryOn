@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { FaShareAlt } from "react-icons/fa";
 import "./HomeItems.css";
+import { Link } from "react-router-dom";
 
 import Rednecklace from './assets/rednecklace.webp';
 import Bluenecklace from './assets/bluenecklace.webp';
@@ -99,10 +100,10 @@ const Addcart = () => {
     const toggleLike = (id, name) => {
         if (likedItems.includes(id)) {
             setLikedItems(likedItems.filter((i) => i !== id));
-            setPopupMessage("You Unliked This ❤️");
+            setPopupMessage("Unliked ❤️");
         } else {
             setLikedItems([...likedItems, id]);
-            setPopupMessage("You Liked This ❤️");
+            setPopupMessage("Liked ❤️");
         }
 
         setShowPopup(true);
@@ -154,7 +155,7 @@ const Addcart = () => {
         <>
             <ul className="product-list">
                 {Necklace.map((item) => (
-                    <li key={item.id} className="product-item">
+                    <li key={item.id} className="product-item" >
 
                         {/* ❤️ Like Button */}
                         <div className="heart" onClick={() => toggleLike(item.id, item.name)}>
@@ -168,7 +169,9 @@ const Addcart = () => {
                             <FaShareAlt className="share-icon" />
                         </div>
 
-                        <img src={item.image} alt={item.name} />
+                        <Link to={'/product/{item.id}'} >
+                        <img src={item.image} alt={item.name}  />
+                        </Link>
 
                         <h4>{item.name}</h4>
 

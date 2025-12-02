@@ -1,10 +1,6 @@
 import React, { useState } from "react";
 import ProductCard from "./ProductCard";
-
 import { FaHeart } from "react-icons/fa";
-
-
-
 import "./Earrings.css";
 import ball from "../src/images/gold chain.jpg";
 import goldchain1 from "../src/images/gold chain1.jpg";
@@ -15,7 +11,6 @@ import goldchain5 from "../src/images/goldchain5.jpg";
 import goldchain7 from "../src/images/goldchain7.jpg";
 import aspires2 from "../src/images/aspires2.png";
 import Payments from './images/payments accepted.PNG';
-
 
 
 const products = [
