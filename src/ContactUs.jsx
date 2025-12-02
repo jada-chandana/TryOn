@@ -3,7 +3,8 @@ import Contactlogo from './images/Contactlogo.webp';
 import './ContactUs.css';
 
 
-export const ContactUs = () => {
+ const ContactUs = () => {
+
     return (
         <>
             <div className='main-img'>
@@ -58,7 +59,7 @@ export const ContactUs = () => {
                                     <option value="+44">UK +44</option>
                                     <option value="+33">FRA +33</option>
                                 </select>
-
+ 
                                 <input
                                     type="tel"
                                     className="phone-input"
@@ -161,3 +162,6 @@ export const ContactUs = () => {
         </>
     )
 }
+
+export default ContactUs;
+
