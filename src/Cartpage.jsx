@@ -1,65 +1,27 @@
-// CartPage.js
-import React, { useEffect, useState } from "react";
+import React from "react";
 import "./Cartpage.css";
+import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
+import { incrementQty, decrementQty, removeItem } from "./redux/cartSlice.js";
+
 export default function CartPage() {
-  const [cartItems, setCartItems] = useState([]);
+  const cartItems = useSelector((state) => state.cart.items);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // Load cart initially
-  useEffect(() => {
-    const items = JSON.parse(localStorage.getItem("cartItems")) || [];
-    setCartItems(items);
-  }, []);
+  const totalPrice = cartItems.reduce(
+    (sum, item) => sum + item.price * item.qty,
+    0
+  );
 
-  // Listen for cart updates
-  useEffect(() => {
-    const updateCart = () => {
-      const items = JSON.parse(localStorage.getItem("cartItems")) || [];
-      setCartItems(items);
-    };
+const totalItems = cartItems.reduce(
+    (sum, item) => sum +  item.qty,
+    0
+  );
 
-    window.addEventListener("cartUpdated", updateCart);
-    return () => window.removeEventListener("cartUpdated", updateCart);
-  }, []);
+console.log(totalItems);
 
-  // Increase quantity
-  const incrementQty = (id) => {
-    const updated = cartItems.map((item) =>
-      item.id === id ? { ...item, qty: item.qty + 1 } : item
-    );
-    setCartItems(updated);
-    localStorage.setItem("cartItems", JSON.stringify(updated));
-    window.dispatchEvent(new Event("cartUpdated"));
-  };
-
-  // Decrease quantity
-  const decrementQty = (id) => {
-    const updated = cartItems
-      .map((item) => {
-        if (item.id === id) {
-          if (item.qty > 1) return { ...item, qty: item.qty - 1 };
-          return null;
-        }
-        return item;
-      })
-      .filter(Boolean);
-
-    setCartItems(updated);
-    localStorage.setItem("cartItems", JSON.stringify(updated));
-    window.dispatchEvent(new Event("cartUpdated"));
-  };
-
-  // Remove item
-  const handleRemove = (id) => {
-    const updated = cartItems.filter((item) => item.id !== id);
-    setCartItems(updated);
-    localStorage.setItem("cartItems", JSON.stringify(updated));
-    window.dispatchEvent(new Event("cartUpdated"));
-  };
-
-  // ⭐ Proceed to Payment (navigate to Payments page)
   const handleCheckout = () => {
     if (cartItems.length === 0) {
       alert("Your cart is empty!");
@@ -67,23 +29,15 @@ export default function CartPage() {
     }
 
     navigate("/payments", {
-      state: {
-        items: cartItems,
-        total: totalPrice,
-      },
+      state: { items: cartItems, total: totalPrice },
     });
   };
 
-  // ⭐ Single item payment (optional)
   const handlePayment = (item) => {
-    navigate("/payments", { state: { items: [item], total: item.price * item.qty } });
+    navigate("/payments", {
+      state: { items: [item], total: item.price * item.qty },
+    });
   };
-
-  // Total Price
-  const totalPrice = cartItems.reduce(
-    (sum, item) => sum + item.price * item.qty,
-    0
-  );
 
   return (
     <div className="cart-page">
@@ -106,9 +60,15 @@ export default function CartPage() {
                   <p>Price: ₹{item.price}</p>
 
                   <div className="quantity">
-                    <button onClick={() => decrementQty(item.id)}>-</button>
+                    <button onClick={() => dispatch(decrementQty(item.id))}>
+                      -
+                    </button>
+
                     <span>{item.qty}</span>
-                    <button onClick={() => incrementQty(item.id)}>+</button>
+
+                    <button onClick={() => dispatch(incrementQty(item.id))}>
+                      +
+                    </button>
                   </div>
 
                   <p>Subtotal: ₹{(item.price * item.qty).toFixed(2)}</p>
@@ -116,7 +76,7 @@ export default function CartPage() {
                   <div className="btn-group">
                     <button
                       className="remove-btn"
-                      onClick={() => handleRemove(item.id)}
+                      onClick={() => dispatch(removeItem(item.id))}
                     >
                       Remove
                     </button>
