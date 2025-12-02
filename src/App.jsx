@@ -39,7 +39,7 @@ function App() {
           <Route path="/product/:id" element={<ProductDetails />} />
           <Route path="/Bracelets" element={<Bracelets />} />
           <Route path="/Cartpage" element={<Cartpage />} />
-          <Route path="/Contact" element={<ContactUs />} />
+          <Route path="/ContactUs" element={<ContactUs />} />
 
           {/* Offers */}
           <Route path="/offers1" element={<OffersPage />} />
