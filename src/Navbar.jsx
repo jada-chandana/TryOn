@@ -9,10 +9,13 @@ import {
 import { FaUser, FaShoppingCart } from "react-icons/fa";
 import logo from "./images/Brandstorelogo.webp";
 import "./Navbar.css";
+import { useSelector } from "react-redux";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+
+   const totalItems = useSelector((state) => state.cart.totalItems);
 
   // Load cart count whenever cart updates
   useEffect(() => {
@@ -77,7 +80,7 @@ const Navbar = () => {
           {/* Cart */}
           <NavLink to="/Cartpage" className="icon cart-icon" onClick={() => setMenuOpen(false)}>
             <FaShoppingCart />
-            {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+            {totalItems > 0 && <span className="cart-count">{totalItems}</span>}
           </NavLink>
 
           {/* Notifications */}

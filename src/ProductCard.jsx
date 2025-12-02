@@ -1,8 +1,11 @@
 import React, { useState } from "react";
-import { FaHeart, FaStar } from "react-icons/fa";
-import { FiShare2 } from "react-icons/fi";
+import { FaHeart, FaStar, FaShareAlt } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import { FaShareAlt } from "react-icons/fa";
+
+
+import { useDispatch } from "react-redux";               
+import { addItem } from "./redux/cartSlice.js";          // ✅ Corrected path
+
 import "./ProductCard.css";
 
 function ProductCard({ product }) {
@@ -10,6 +13,7 @@ function ProductCard({ product }) {
   const [showPopup, setShowPopup] = useState(false);
   const [userRating, setUserRating] = useState(product.rating || 0);
   const navigate = useNavigate();
+  const dispatch = useDispatch();                        
 
   // ❤️ Toggle Like
   const toggleLike = () => {
@@ -48,12 +52,21 @@ function ProductCard({ product }) {
     return stars;
   };
 
-  // 🛒 Add to Cart
+  // 🛒 Add to Cart (Redux + LocalStorage fallback)
   const handleAddToCart = () => {
+    // Dispatch to Redux
+    dispatch(addItem({
+      id: product.id,
+      name: product.name,
+      brand: product.brand || "",
+      img: product.images?.[0] || product.img || "",
+      price: Number(product.price) || 0,
+      qty: 1,
+    }));
+
+    // Update localStorage
     const existingCart = JSON.parse(localStorage.getItem("cartItems")) || [];
-
     const existingItem = existingCart.find((item) => item.id === product.id);
-
     if (existingItem) {
       existingItem.qty = (existingItem.qty || 1) + 1;
     } else {
@@ -66,10 +79,9 @@ function ProductCard({ product }) {
         qty: 1,
       });
     }
-
     localStorage.setItem("cartItems", JSON.stringify(existingCart));
 
-    // 👇 FIXED: Dispatch the event INSIDE the function
+    // Dispatch custom event for CartPage listener
     window.dispatchEvent(new Event("cartUpdated"));
 
     alert(`${product.name} added to your cart! 🛒`);
@@ -81,7 +93,6 @@ function ProductCard({ product }) {
     navigate(`/product/${product.id}`);
   };
 
-  // ✅ Pick first image as cover
   const mainImage =
     product.images && product.images.length > 0 ? product.images[0] : product.img;
 
@@ -103,8 +114,8 @@ function ProductCard({ product }) {
           }}
         />
 
-        {/* 🔗 Share Button BELOW Heart */}
-        <div className="share-btn" onClick={() => shareProduct(item)}>
+        {/* 🔗 Share Button */}
+        <div className="share-btn" onClick={(e) => { e.stopPropagation(); handleShare(); }}>
           <FaShareAlt className="share-icon" />
         </div>
 

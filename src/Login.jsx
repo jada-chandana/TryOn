@@ -1,176 +1,209 @@
 import React, { useState } from "react";
-import LogoAspire from "./images/logo.png";
 import "./Login.css";
 
-export default function Login() {
-  // State variables to hold input values
-  const [fullName, setFullName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+import logo from "../src/images/Brandstorelogo.webp";
 
-  // Error states
-  const [phoneError, setPhoneError] = useState("");
-  const [emailError, setEmailError] = useState("");
-  const [passwordError, setPasswordError] = useState("");
+const UserAuth = () => {
+  const [view, setView] = useState("login");
 
-  const validatePhone = (value) => {
-    const digitsOnly = value.replace(/\D/g, "").slice(0, 10);
-    let formatted = digitsOnly;
-    if (digitsOnly.length > 5) {
-      formatted = digitsOnly.slice(0, 5) + "-" + digitsOnly.slice(5);
+  const [formData, setFormData] = useState({
+    fullname: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  const [errors, setErrors] = useState({});
+  const [showPassword, setShowPassword] = useState(false);
+
+  const validate = () => {
+    let newErrors = {};
+
+    if (view === "signup") {
+      if (!formData.fullname.trim())
+        newErrors.fullname = "Full name is required";
+
+      if (!/^\S+@\S+\.\S+$/.test(formData.email))
+        newErrors.email = "Enter a valid email";
+
+      if (formData.password.length < 6)
+        newErrors.password = "Password must be at least 6 characters";
+
+      if (formData.password !== formData.confirmPassword)
+        newErrors.confirmPassword = "Passwords do not match";
     }
 
-    setPhone(formatted);
-
-    if (digitsOnly.length !== 10) {
-      setPhoneError("Please correct phone number");
-    } else {
-      setPhoneError("");
+    if (view === "login") {
+      if (!formData.email) newErrors.email = "Email is required";
+      if (!formData.password) newErrors.password = "Password is required";
     }
+
+    if (view === "forgot") {
+      if (!/^\S+@\S+\.\S+$/.test(formData.email))
+        newErrors.email = "Enter a valid email";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
-  const validateEmail = (value) => {
-    setEmail(value);
-    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/;
-    if (!emailPattern.test(value)) {
-      setEmailError("Please enter a valid email address");
-    } else {
-      setEmailError("");
-    }
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setErrors({ ...errors, [e.target.name]: "" });
   };
 
-  const validatePasswords = (pass, confirm) => {
-    if (!pass || !confirm) {
-      setPasswordError("Password fields cannot be empty");
-    } else if (pass.length < 6) {
-      setPasswordError("Password must be at least 6 characters");
-    } else if (pass !== confirm) {
-      setPasswordError("Passwords do not match");
-    } else {
-      setPasswordError("");
-    }
-  };
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-  const handleSave = () => {
-    validatePasswords(password, confirmPassword);
+    if (!validate()) return;
 
-    if (
-      phoneError ||
-      emailError ||
-      passwordError ||
-      !fullName ||
-      !phone ||
-      !email ||
-      !password ||
-      !confirmPassword
-    ) {
-      alert("Please fill all fields correctly before saving.");
-      return;
-    }
-
-    console.log("Full Name:", fullName);
-    console.log("Phone Number:", "+91 " + phone);
-    console.log("Email:", email);
-    console.log("Password:", "********"); // Hide in logs
-    alert("Profile saved successfully!");
+    alert(
+      view === "login"
+        ? "Logged in (frontend only)"
+        : view === "signup"
+          ? "Signup successful (frontend only)"
+          : "Reset link sent (frontend only)"
+    );
   };
 
   return (
-    <>
-      <div className="profile-container">
-        <div className="profile-card">
-          {/* Logo and Heading */}
-          <div className="logo-section">
-            <img src={LogoAspire} alt="Logo" className="logo" />
-            <h3 className="brand-name">Aspire Brand Store</h3>
-          </div>
+    <div className="auth-container">
+      <form className="auth-box" onSubmit={handleSubmit}>
+         <img src={logo} alt="logo" className="auth-logo" /> 
 
-          {/* Profile Fields */}
-          <div className="form-section">
-            {/* Full Name */}
-            <div className="fields">
-              <label>Full Name:</label>
-              <input
+        <h3 className="auth-title">
+          {view === "login"
+            ? "LOGIN"
+            : view === "signup"
+              ? "SIGN UP"
+              : "FORGOT PASSWORD"}
+        </h3>
 
-                type="text"
-                placeholder="Enter your full name"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-              />
-            </div>
-
-            {/* Phone Number */}
-            <div className="fields">
-              <label className="phones">Phone Number:</label>
-              <div className="phone-input">
-                <span className="country-code">+91</span>
-                <input
-
-                  type="text"
-                  placeholder="Enter phone number"
-                  value={phone}
-                  onChange={(e) => validatePhone(e.target.value)}
-                />
-              </div>
-              {phoneError && <p className="error">{phoneError}</p>}
-            </div>
-          </div>
-
-          {/* Email */}
-          <div className="mail-data">
-            <label>Email:</label>
+        {/* SIGNUP */}
+        {view === "signup" && (
+          <>
             <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => validateEmail(e.target.value)}
+              name="fullname"
+              placeholder="Full Name"
+              value={formData.fullname}
+              onChange={handleChange}
             />
-            {emailError && <p className="error-text">{emailError}</p>}
-          </div>
+            <p className="auth-error">{errors.fullname}</p>
 
-          {/* Password */}
-          <div className="passwrd">
-            <div className="password">
-              <label>Password:</label>
+            <input
+              name="email"
+              placeholder="Email Address"
+              value={formData.email}
+              onChange={handleChange}
+            />
+            <p className="auth-error">{errors.email}</p>
+
+            <div className="password-wrapper">
               <input
-                type="password"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                  validatePasswords(e.target.value, confirmPassword);
-                }}
+                name="password"
+                placeholder="Password"
+                type={showPassword ? "text" : "password"}
+                value={formData.password}
+                onChange={handleChange}
               />
+              <span
+                className="toggle-btn"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </span>
             </div>
+            <p className="auth-error">{errors.password}</p>
 
+            <input
+              name="confirmPassword"
+              placeholder="Confirm Password"
+              type={showPassword ? "text" : "password"}
+              value={formData.confirmPassword}
+              onChange={handleChange}
+            />
+            <p className="auth-error">{errors.confirmPassword}</p>
+          </>
+        )}
 
-            {/* Confirm Password */}
-            <div className="confirm-purpose">
-              <label>Confirm Password:</label>
+        {/* LOGIN */}
+        {view === "login" && (
+          <>
+            <input
+              name="email"
+              placeholder="Email Address"
+              value={formData.email}
+              onChange={handleChange}
+            />
+            <p className="auth-error">{errors.email}</p>
+
+            <div className="password-wrapper">
               <input
-                type="password"
-                placeholder="Re-enter your password"
-                value={confirmPassword}
-                onChange={(e) => {
-                  setConfirmPassword(e.target.value);
-                  validatePasswords(password, e.target.value);
-                }}
+                name="password"
+                placeholder="Password"
+                type={showPassword ? "text" : "password"}
+                value={formData.password}
+                onChange={handleChange}
               />
-              {passwordError && <p className="error-text">{passwordError}</p>}
+              <span
+                className="toggle-btn"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </span>
             </div>
-          </div>
+            <p className="auth-error">{errors.password}</p>
 
-          {/* Save Button */}
+            <p className="forgot-text" onClick={() => setView("forgot")}>
+              Forgot Password?
+            </p>
+          </>
+        )}
 
+        {/* FORGOT PASSWORD */}
+        {view === "forgot" && (
+          <>
+            <input
+              name="email"
+              placeholder="Enter your registered email"
+              value={formData.email}
+              onChange={handleChange}
+            />
+            <p className="auth-error">{errors.email}</p>
+          </>
+        )}
 
-          <button onClick={handleSave} className="save-btn">
-            Save Profile
-          </button>
+        <button className="auth-btn" type="submit">
+          {view === "login"
+            ? "Login"
+            : view === "signup"
+              ? "Sign Up"
+              : "Send Reset Link"}
+        </button>
+
+        {/* FOOTER */}
+        <div className="auth-footer">
+          {view === "login" && (
+            <>
+              Don't have an account?{" "}
+              <span onClick={() => setView("signup")}>Sign Up</span>
+            </>
+          )}
+
+          {view === "signup" && (
+            <>
+              Already have an account?{" "}
+              <span onClick={() => setView("login")}>Login</span>
+            </>
+          )}
+
+          {view === "forgot" && (
+            <span onClick={() => setView("login")}>Back to Login</span>
+          )}
         </div>
-
-      </div>
-    </>
+      </form>
+    </div>
   );
 };
+
+export default UserAuth;
