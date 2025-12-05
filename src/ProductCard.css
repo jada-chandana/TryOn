@@ -126,46 +126,11 @@ body {
   border-radius: 8px;
 }
 
-/* ❤️ Heart Icon */
-.heart-icon {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  font-size: 22px;
-  cursor: pointer;
-  transition: color 0.3s ease;
-}
 
-.heart-icon.liked {
-  color: red;
-}
 
-/* 🔗 Share Button Below Heart */
-.share-button {
-  position: absolute;
-  top: 50px;
-  /* Position below heart */
-  right: 10px;
-  background-color: #fff;
-  border: none;
-  border-radius: 50%;
-  padding: 6px;
-  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
 
-.share-button:hover {
-  background-color: blue;
-}
 
-/* Share Icon Styling */
-.share-icon {
-  width: 18px;
-  height: 18px;
-  color: #03619E;
-  margin-left: 30px;
-}
+
 
 /* Popup Styling */
 .popup-message {
@@ -198,20 +163,112 @@ body {
   z-index: 20;
 }
 
-/* Smooth fade + move animation */
-@keyframes fadeOut {
-  0% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+
+
+
+
+/* ====== HEART LIKE BUTTON ====== */
+.heart-icon1 {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #ccc;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  padding: 6px;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.heart-icon1:hover {
+  transform: scale(1.1);
+  color: red;
+}
+
+.heart-icon1.liked {
+  color: red;
+}
+
+/* ====== SHARE BUTTON ====== */
+.share-btn1 {
+  position: absolute;
+  top: 43px;          /* Below Heart */
+  right: 10px;
+
+  padding: 7px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 10;
+}
+
+.share-btn1:hover {
+  transform: scale(1.05);
+  
+}
+
+
+
+@media (max-width: 600px) {
+
+  .product-card {
+    padding: 12px;
   }
 
-  80% {
-    opacity: 1;
-    transform: translate(-50%, -70%) scale(1.1);
+  .product-image {
+    height: 180px;
   }
 
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -80%) scale(0.9);
+  .heart-icon1 {
+    font-size: 1.4rem;
+    padding: 5px;
+    margin-right: 20px;
+    
+  }
+
+  .share-btn1 {
+    top: 48px;
+    padding: 6px;
+    margin-right: 20px;
+    top: 40px;
+  }
+
+  h3 {
+    font-size: 0.95rem;
+  }
+
+  .rating-section {
+    font-size: 0.75rem;
+  }
+
+  .add-to-cart {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+  }
+}
+
+/* =========================================================
+   📱 SMALL DEVICES — UNDER 400px
+   ========================================================= */
+@media (max-width: 400px) {
+  .product-image {
+    height: 160px;
+  }
+
+  .heart-icon1 {
+    top: 8px;
+    right: 8px;
+
+  }
+
+  .share-btn1 {
+    top: 45px;
+    right: 8px;
+  }
+
+  h3 {
+    font-size: 0.9rem;
   }
 }

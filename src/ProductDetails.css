@@ -132,7 +132,6 @@
 }
 
 .pd-actual {
-  color: blue;
   font-weight: 700;
   font-size: 22px;
 }
@@ -152,24 +151,21 @@
 }
 
 .pd-like {
-  background: #f3f3f3;
-  border: none;
-  border-radius: 50%;
   padding: 10px;
   cursor: pointer;
   font-size: 18px;
-  transition: all 0.3s ease;
+ 
 }
 
 .pd-like:hover {
-  background: #e63946;
-  color: #fff;
-  transform: scale(1.1);
+  background: #970c10;
+  color: white;
 }
+ 
 
 .pd-like.liked {
-  background: #e63946;
-  color: #fff;
+  background: white;
+  color: red;
 }
 
 /* ⭐ Rating Section */
@@ -186,28 +182,6 @@
   cursor: pointer;
   font-size: 20px;
   transition: color 0.3s ease;
-}
-
-/* Share button below heart */
-.share-btn {
-  position: absolute;
-  top: 50px;
-  /* Adjust for perfect placement */
-  right: 10px;
-  cursor: pointer;
-  margin-right: 20px;
-  margin-top: 5px;
-}
-
-.share-icon {
-  font-size: 20px;
-  color: #1cca76;
-  transition: 0.3s ease;
-}
-
-.share-icon:hover {
-  color: black;
-  transform: scale(1.2);
 }
 
 .pd-star.filled {
