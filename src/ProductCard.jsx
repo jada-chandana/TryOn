@@ -107,7 +107,7 @@ function ProductCard({ product }) {
 
         {/* ❤️ Like Button */}
         <FaHeart
-          className={`heart-icon ${liked ? "liked" : ""}`}
+          className={`heart-icon1 ${liked ? "liked" : ""}`}
           onClick={(e) => {
             e.stopPropagation();
             toggleLike();
@@ -115,7 +115,7 @@ function ProductCard({ product }) {
         />
 
         {/* 🔗 Share Button */}
-        <div className="share-btn" onClick={(e) => { e.stopPropagation(); handleShare(); }}>
+        <div className="share-btn1" onClick={(e) => { e.stopPropagation(); handleShare(); }}>
           <FaShareAlt className="share-icon" />
         </div>
 
