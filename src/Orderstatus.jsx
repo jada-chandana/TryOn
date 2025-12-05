@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "./OrderStatus.css";
+import "./Orderstatus.css";
 
 const OrderStatus = () => {
 
