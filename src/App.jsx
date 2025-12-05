@@ -14,11 +14,13 @@ import Home from "./Home";
 import HomeItems from "./HomeItems";
 import OffersPage from "./Offerspage";
 import Notifications from "./Notifications";
+import Orderstatus from "./Orderstatus";
 import Tracking from "./Trackingpage";
 import Payments from "./Payments";
 import ContactUs from "./ContactUs"; 
 import Footer from './Footer';
 import FAQsPage from './Faqs';
+import InvalidOrder from "./InvalidOrder";
 import "./App.css";
 
 function App() {
@@ -40,6 +42,7 @@ function App() {
           <Route path="/Bracelets" element={<Bracelets />} />
           <Route path="/Cartpage" element={<Cartpage />} />
           <Route path="/ContactUs" element={<ContactUs />} />
+          <Route path="/Orders" element={<Orderstatus />} />
 
           {/* Offers */}
           <Route path="/offers1" element={<OffersPage />} />
@@ -55,6 +58,8 @@ function App() {
 
           {/* FAQs */}
           <Route path="/Faqs" element={<FAQsPage />} />
+
+          <Route path="/Invalid" element={<InvalidOrder />} />
 
           {/* Home */}
           <Route

@@ -8,7 +8,7 @@ footer {
     padding: 60px 24px;
     font-family: 'Poppins', sans-serif;
     margin-top: 60px;
-    
+
 }
 
 /* ------------------------------
@@ -20,7 +20,7 @@ footer {
     display: flex;
     flex-direction: column;
     gap: 60px;
-    
+
 }
 
 /* ------------------------------
@@ -30,8 +30,8 @@ footer {
     display: flex;
     flex-direction: column;
     gap: 40px;
-    
-    
+
+
 }
 
 @media (min-width: 900px) {
@@ -49,7 +49,8 @@ footer {
     max-width: 300px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;   /* Align text + logo neatly */
+    align-items: flex-start;
+    /* Align text + logo neatly */
 }
 
 /* Logo */
@@ -74,7 +75,8 @@ footer {
 @media (max-width: 768px) {
     .footer-brand {
         max-width: 100%;
-        align-items: center; /* center on smaller devices */
+        align-items: center;
+        /* center on smaller devices */
         text-align: center;
     }
 
@@ -156,10 +158,10 @@ footer {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    
+
 }
-.footer-social h3
-{
+
+.footer-social h3 {
     margin-right: 70px;
 }
 
@@ -222,7 +224,7 @@ footer {
 ---------------------------------*/
 @media (max-width: 480px) {
     footer {
-        padding: 40px 18px;
+        padding: 25px 18px;
     }
 
     .footer-links {
@@ -233,5 +235,84 @@ footer {
         width: 36px;
         height: 36px;
         font-size: 14px;
+    }
+}
+
+
+/* ===============================
+   FINAL MOBILE-ONLY RESPONSIVE FIX
+   (NO DESKTOP CHANGES)
+=================================*/
+@media (max-width: 600px) {
+
+    /* Stack footer sections cleanly */
+    .footer-top {
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        margin-bottom:-60px;
+    }
+
+    /* Brand center */
+    .footer-brand {
+        align-items: center;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .footer-brand img {
+        width: 115px;
+    }
+
+    .footer-brand p {
+        font-size: 13px;
+        max-width: 95%;
+    }
+
+    /* ✅ FORCE Shop | Support | Policies in SAME LINE (3 Columns) */
+    .footer-links {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .footer-links h3 {
+        font-size: 14px;
+    }
+
+    .footer-links li a {
+        font-size: 13px;
+    }
+
+    /* Center social section */
+    .footer-social {
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .footer-social h3 {
+        margin-right: 0;
+        font-size: 15px;
+    }
+
+    .social-icons {
+        justify-content: center;
+        gap: 14px;
+        margin-top: 1px;
+    }
+
+    .social-icons a {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+        margin-top: 10px;
+    }
+
+    /* Bottom copyright spacing */
+    .footer-bottom {
+        font-size: 12.5px;
+        padding-top: 16px;
+
     }
 }

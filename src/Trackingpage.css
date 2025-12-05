@@ -1,174 +1,119 @@
-/* --- Page Container --- */
-.tracking-container {
-    max-width: 650px;
-    margin: 25px auto;
-    padding: 18px;
+.track-container {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     font-family: "Poppins", sans-serif;
-    color: #333;
-}
-
-/* Title */
-.tracking-title {
     text-align: center;
-    font-size: 26px;
+}
+
+.track-title {
+    font-size: 28px;
     font-weight: 600;
-    margin-bottom: 20px;
-    color: #222;
+    margin-bottom: 15px;
 }
 
-/* --- Truck Animation Box --- */
-.truck-section {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.truck-gif {
-    width: 180px;
-    animation: float 2s ease-in-out infinite;
-}
-
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-5px);
-    }
-}
-
-/* --- Order Info Card --- */
-.order-info {
-    background: linear-gradient(to right, #ffffff, #f8f8f8);
-    padding: 18px;
-    border-radius: 16px;
-    box-shadow: 0 4px 8px rgba(241, 166, 69, 0.89);
-    margin-bottom: 48px;
-}
-
-.order-info h3 {
-    margin: 0 0 8px;
-    font-size: 20px;
-    font-weight: 600;
-}
-
-.order-info p {
-    margin: 5px 0;
+.track-description {
     font-size: 15px;
-}
-
-.active {
-    color: #0c9c3f;
-    font-weight: 600;
-}
-
-.pending {
-    color: #ff9800;
-    font-weight: 600;
-}
-
-.cancelled {
-    color: #e53935;
-    font-weight: 600;
-}
-
-/* --- Map Box --- */
-.map-box {
-    background: #ffffff;
-    padding: 12px;
-    border-radius: 16px;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    color: #555;
     margin-bottom: 25px;
 }
 
-.map-box img {
-    width: 100%;
-    border-radius: 12px;
-}
-
-.map-text {
-    margin-top: 8px;
-    font-size: 14px;
-    color: #444;
-    font-weight: 500;
-}
-
-/* --- Timeline Tracking --- */
-.timeline {
+/* FORM BOX */
+.track-box {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    position: relative;
-    padding-left: 25px;
+    gap: 12px;
+    width: 100%;
+    align-items: center;
 }
 
-/* Vertical Line */
-.timeline::before {
-    content: "";
-    position: absolute;
-    left: 10px;
-    top: 0;
-    width: 3px;
-    height: 100%;
-    background: #dcdcdc;
-    border-radius: 10px;
-}
-
-/* Steps */
-.step {
-    position: relative;
-    padding: 12px 15px;
-    background: #f7f7f7;
-    border-radius: 12px;
-    font-size: 15px;
+.track-box label {
+    font-size: 16px;
     font-weight: 500;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    width: 100%;
+    max-width: 350px;
+    margin-top: 20px;
 }
 
-/* Step dot */
-.step::before {
-    content: "";
-    position: absolute;
-    left: -18px;
-    top: 16px;
-    width: 12px;
-    height: 12px;
-    background: #ccc;
-    border-radius: 50%;
+.track-box input {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s ease;
+    width: 100%;
+    max-width: 350px;
 }
 
-/* Completed Step */
-.completed {
-    background: #e6ffe9;
-    color: #0a7f28;
+.track-box input:focus {
+    border-color: #8a63f0;
 }
 
-.completed::before {
-    background: #0a7f28;
-    box-shadow: 0 0 6px rgba(10, 127, 40, 0.6);
+.track-box button {
+    padding: 12px 18px;
+    background: #8a63f0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+    width: fit-content;
+    margin-top: 15px;
 }
 
-/* Current Step */
-.current {
-    background: #fff5d6;
-    color: #d9a100;
+.track-box button:hover {
+    background: #6d4bd2;
 }
 
-.current::before {
-    background: #d9a100;
-    box-shadow: 0 0 6px rgba(217, 161, 0, 0.6);
+
+/* ---------------------------
+   📱 Mobile Responsive
+---------------------------- */
+@media (max-width: 600px) {
+    .track-container {
+        margin: 30px 15px;
+        padding: 20px;
+    }
+
+    .track-title {
+        font-size: 24px;
+    }
+
+    .track-description {
+        font-size: 14px;
+    }
+
+    .track-box label {
+        margin-left: 0;
+        text-align: left;
+    }
+
+    .track-box input {
+        max-width: 100%;
+    }
+
+    .track-box button {
+        width: 100%;
+        max-width: 350px;
+    }
 }
 
-/* Pending */
-.pending {
-    background: #f0f0f0;
-    opacity: 0.7;
-}
+/* ---------------------------
+   📱 Extra Small Screens
+---------------------------- */
+@media (max-width: 400px) {
+    .track-title {
+        font-size: 22px;
+    }
 
-.pending::before {
-    background: #aaaaaa;
+    .track-box button {
+        font-size: 16px;
+        padding: 10px;
+    }
 }

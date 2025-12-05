@@ -63,7 +63,7 @@ export const Home = () => {
   return (
     <>
       <div className="secondImage">
-        <PopUp />
+        {/* <PopUp /> */}
         <ul>
           <li style={{ listStyle: 'none' }}>
             <img

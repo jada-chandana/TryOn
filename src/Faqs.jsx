@@ -8,16 +8,6 @@ const faqs = [
             "We provide luxury jewelry including rings, earrings, bracelets, necklaces, and custom-made pieces.",
     },
     {
-        question: "Do you provide warranty on products?",
-        answer:
-            "Yes, we offer a 6–12 month warranty depending on the type of jewelry.",
-    },
-    {
-        question: "How can I track my order?",
-        answer:
-            "After shipment, you will receive an SMS/Email with tracking details. You can also check tracking in your account.",
-    },
-    {
         question: "Do you offer cash on delivery (COD)?",
         answer:
             "Yes, COD is available on selected pin codes. Delivery availability is checked during checkout.",
@@ -28,30 +18,11 @@ const faqs = [
             "Yes! Aspire offers a 7-day hassle-free return and exchange policy for unused products in original packaging.",
     },
     {
-        question: "Do you provide jewelry customization?",
-        answer:
-            "Absolutely! You can choose stone type, metal quality, engraving options, and more.",
-    },
-    {
-        question: "How long does delivery take?",
-        answer:
-            "Delivery typically takes 3–7 business days depending on your location.",
-    },
-    {
-        question: "Are online payments secure?",
-        answer:
-            "Yes, our website uses encrypted payment gateways for complete safety and reliability.",
-    },
-    {
         question: "Can I cancel my order?",
         answer:
             "Yes, orders can be cancelled before they are shipped. Once shipped, cancellation is not possible.",
     },
-    {
-        question: "Do you offer gift wrapping?",
-        answer:
-            "Yes! We provide premium gift packaging on request. You can select the option during checkout.",
-    },
+   
     {
         question:"What materials are used in your jewelry?",
         answer:

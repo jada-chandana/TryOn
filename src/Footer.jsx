@@ -57,7 +57,7 @@ const Footer = () => {
                         <div className="social-icons">
                             <a href="https://www.facebook.com/people/Aspire-TekHub-Solutions/61565362786512/" target="_blank"><FaFacebookF /></a>
                             <a href="https://www.instagram.com/aspireths/?hl=en" target="_blank"><FaInstagram /></a>
-                            <a href="https://twitter.com" target="_blank"><FaTwitter /></a>
+                            {/* <a href="https://twitter.com" target="_blank"><FaTwitter /></a> */}
                             <a href="https://www.linkedin.com/company/aspire-tekhub-solutions/?originalSubdomain=in" target="_blank"><FaLinkedinIn /></a>
                         </div>
                     </div>

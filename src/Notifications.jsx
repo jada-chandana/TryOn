@@ -6,20 +6,24 @@ const Notifications = () => {
 
   {
     id: 1,
-    type: "order",
-    title: "Order Shipped",
+    type: "order",        /* Optional */ 
+    title: "Order Status",
     message: "Your order #12345 has been shipped",
     time: "2 hrs ago",
     icon: "🚚",
+    link: "Orders",
   },
+
   {
     id: 2,
     type: "offer",
-    title: "New Offer",
+    title: "New Offers",
     message: "Flat 30% OFF on Gold Chains",
     time: "5 hrs ago",
     icon: "🏷️",
+    link: "offers1"
   },
+
   {
     id: 3,
     type: "wishlist",
@@ -27,6 +31,7 @@ const Notifications = () => {
     message: "Price dropped for Necklace Collection",
     time: "1 day ago",
     icon: "💖",
+    link: "TrackOrder",
   }
 ];
 
@@ -42,7 +47,7 @@ const Notifications = () => {
             <div className="notification-icon">{item.icon}</div>
 
             <div className="notification-content">
-              <NavLink to="/TrackOrder">{item.title}</NavLink>
+              <NavLink to={`/${item.link}`}>{item.title}</NavLink>
               <p>{item.message}</p>
               <span className="time">{item.time}</span>
             </div>
