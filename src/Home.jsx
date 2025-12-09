@@ -6,6 +6,7 @@ import Bannerimage4 from './assets/Luxury4.png';
 import Bannerimage1 from './assets/Luxury1.png';
 import Bannerimage2 from './assets/Luxury2.png';
 import Bannerimage3 from './assets/Luxury3.png';
+import VideoReels from './VideoReels';
 import Banner1 from './assets/Aspire1.webp';
 import Banner2 from './assets/aspire2.webp';
 import Banner3 from './assets/aspire3.webp';
@@ -18,6 +19,7 @@ import PopUp from './PopUp';
 import Navbar from './Navbar';
 import WhatsappButton from './WhatsappButton';
 
+
 export const Home = () => {
   // Desktop slider images
   const desktopImages = [
@@ -25,7 +27,7 @@ export const Home = () => {
     { Image: Bannerimage1 },
     { Image: Bannerimage2 },
     { Image: Bannerimage3 },
-    {Image:Bannerimage3},
+    { Image: Bannerimage3 },
 
   ];
 
@@ -80,34 +82,32 @@ export const Home = () => {
         </ul>
       </div>
 
-      <div className="quote">
+      {/* <div className="quote">
         <p>“Where Shine Meets Savings ------</p>
         <p>Fresh from Our Factory to Your Collection at Manufacturing cost.”</p>
-      </div>
+      </div> */}
+      <div className="marquee-container">
+        <marquee behavior="scroll" direction="left" scrollamount="9" className="marquee-text">
+          Limited Stock Available ––– Order Now! &nbsp; &nbsp; ✨ Flat 80% Discount ✨
+        </marquee>
+        </div>
 
-      <div>
-        <p className="text">✨ Factory Price Only ✨</p>
-      </div>
+        <div>
+          <p className="text">✨ Factory Price Only ✨</p>
+        </div>
 
-      <div className="image-container">
+        {/* Other Sections */}
+        <VideoReels />
+
+        {/* <div className="image-container">
         <img src={Banner1} alt="Product 1" />
         <img src={Banner2} alt="Product 2" />
         <img src={Banner3} alt="Product 3" />
-      </div>
+      </div> */}
 
-      <WhatsappButton />
-
-      <div className="marquee-container">
-        <marquee behavior="scroll" direction="left" scrollamount="9" className="marquee-text">
-          Limited Stock Available – Order Now! &nbsp; &nbsp; ✨ Flat 80% Discount ✨
-        </marquee>
-
-        <marquee behavior="scroll" direction="left" scrollamount="7.5" className="marquee-gif">
-          <img src={Marque} alt="GIF" />
-        </marquee>
-      </div>
-    </>
-  );
+        <WhatsappButton />
+      </>
+      );
 };
 
-export default Home;
+      export default Home;

@@ -7,8 +7,13 @@
   font-size: 15px;
   text-align: center;
   letter-spacing: 0.5px;
-  padding:1px;
+  /* padding:1px; */
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: auto;
+  padding-right: auto;
   /* border: 0.5px solid black; */
   border-radius: 18px;
   margin-top: -80px;
+  margin-bottom: 4px;
 }

@@ -1,0 +1,80 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ✅ GRID */
+.video-grid {
+    width: 98%;
+    max-width: 2000px;
+    margin: auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    
+    gap: 50px;
+}
+
+.grid-video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 14px;
+    cursor: pointer;
+    background: #000;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.grid-video:hover {
+    transform: scale(1.05);
+}
+
+/* ✅ POPUP REEL VIEW */
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.reel-video {
+    height: 90vh;
+    max-width: 380px;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+/* ✅ CLOSE BUTTON */
+.video-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 34px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* ✅ NAV ARROWS */
+.video-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 48px;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+}
+
+.video-nav.left {
+    left: 20px;
+}
+
+.video-nav.right {
+    right: 20px;
+}
