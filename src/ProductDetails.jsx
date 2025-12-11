@@ -1,7 +1,7 @@
 // ProductDetails.js
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { FaShoppingCart, FaHeart, FaStar } from "react-icons/fa";
+import { FaShoppingCart, FaHeart, FaRegHeart, FaStar } from "react-icons/fa";
 import { FiShare2 } from "react-icons/fi";
 import { useDispatch } from "react-redux";
 import { addItem } from "./redux/cartSlice";
@@ -17,27 +17,38 @@ export default function ProductDetails() {
   const [liked, setLiked] = useState(false);
   const [rating, setRating] = useState(0);
   const [mainImage, setMainImage] = useState("");
+  const [imgIndex, setImgIndex] = useState(0);
 
-  // ZOOM STATES
+  // Zoom
   const [zoomOpen, setZoomOpen] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
 
-  // DRAG STATES
+  // Drag
   const [isDragging, setIsDragging] = useState(false);
   const [startPos, setStartPos] = useState({ x: 0, y: 0 });
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct") || "null");
+
     if (selectedProduct && String(selectedProduct.id) === String(id)) {
       setProduct(selectedProduct);
       setRating(selectedProduct.rating || 0);
-      setMainImage(selectedProduct.images?.[0] || selectedProduct.img);
+
+      const imgs = selectedProduct.images?.length
+        ? selectedProduct.images
+        : [selectedProduct.img];
+
+      setMainImage(imgs[0]);
+      setImgIndex(0);
     }
   }, [id]);
 
   if (!product) return <p>Loading...</p>;
 
+  const images = product.images?.length ? product.images : [product.img];
+
+  // CART
   const handleAddToCart = () => {
     dispatch(
       addItem({
@@ -52,6 +63,7 @@ export default function ProductDetails() {
     alert(`${product.name} added to cart!`);
   };
 
+  // SHARE
   const handleShare = async () => {
     const url = `${window.location.origin}/product/${product.id}`;
     if (navigator.share) {
@@ -62,65 +74,113 @@ export default function ProductDetails() {
     }
   };
 
-  // --- DRAG LOGIC ---
+  // PREV IMAGE
+  const showPrevImage = () => {
+    const newIndex = imgIndex === 0 ? images.length - 1 : imgIndex - 1;
+    setImgIndex(newIndex);
+    setMainImage(images[newIndex]);
+    resetZoom();
+  };
+
+  // NEXT IMAGE
+  const showNextImage = () => {
+    const newIndex = (imgIndex + 1) % images.length;
+    setImgIndex(newIndex);
+    setMainImage(images[newIndex]);
+    resetZoom();
+  };
+
+  // RESET ZOOM
+  const resetZoom = () => {
+    setZoomLevel(1);
+    setTranslate({ x: 0, y: 0 });
+  };
+
+  // DRAG START
   const startDrag = (e) => {
     if (zoomLevel <= 1) return;
     e.preventDefault();
-    setIsDragging(true);
-    setStartPos({ x: e.clientX - translate.x, y: e.clientY - translate.y });
-  };
 
-  const duringDrag = (e) => {
-    if (!isDragging) return;
-    setTranslate({
-      x: e.clientX - startPos.x,
-      y: e.clientY - startPos.y,
+    setIsDragging(true);
+
+    setStartPos({
+      x: e.clientX - translate.x,
+      y: e.clientY - translate.y,
     });
   };
 
-  const stopDrag = () => {
-    setIsDragging(false);
+  // DRAG MOVE (bounded – no background visible)
+  const duringDrag = (e) => {
+    if (!isDragging || zoomLevel <= 1) return;
+
+    const overlay = e.currentTarget.parentElement.getBoundingClientRect();
+    const imgWidth = overlay.width * zoomLevel;
+    const imgHeight = overlay.height * zoomLevel;
+
+    let x = e.clientX - startPos.x;
+    let y = e.clientY - startPos.y;
+
+    const maxX = (imgWidth - overlay.width) / 2;
+    const maxY = (imgHeight - overlay.height) / 2;
+
+    if (imgWidth <= overlay.width) x = 0;
+    else if (x > maxX) x = maxX;
+    else if (x < -maxX) x = -maxX;
+
+    if (imgHeight <= overlay.height) y = 0;
+    else if (y > maxY) y = maxY;
+    else if (y < -maxY) y = -maxY;
+
+    setTranslate({ x, y });
   };
+
+  const stopDrag = () => setIsDragging(false);
 
   return (
     <div className="pd-page">
       <div className="pd-container">
-        <button className="pd-back" onClick={() => navigate(-1)}>
-          ← Back
-        </button>
+        <button className="pd-back" onClick={() => navigate(-1)}>← Back</button>
 
         <div className="pd-grid">
 
-          {/* LEFT IMAGE SECTION */}
+          {/* LEFT MEDIA */}
           <div className="pd-media">
-            <img
-              src={mainImage}
-              alt={product.name}
-              className="pd-image"
-              onClick={() => {
-                setZoomOpen(true);
-                setZoomLevel(1);
-                setTranslate({ x: 0, y: 0 });
-              }}
-              style={{ cursor: "zoom-in" }}
-            />
+            <div className="pd-image-wrapper">
+              <button className="pd-main-prev" onClick={showPrevImage}>❮</button>
 
+              <img
+                src={mainImage}
+                alt={product.name}
+                className="pd-image"
+                onClick={() => {
+                  setZoomOpen(true);
+                  resetZoom();
+                }}
+                style={{ cursor: "zoom-in" }}
+              />
+
+              <button className="pd-main-next" onClick={showNextImage}>❯</button>
+            </div>
+
+            {/* THUMBNAILS */}
             <div className="pd-thumbnails">
-              {(product.images?.length ? product.images : [product.img]).map(
-                (imgSrc, index) => (
-                  <img
-                    key={index}
-                    src={imgSrc}
-                    alt="thumb"
-                    className={`pd-thumb ${mainImage === imgSrc ? "active" : ""}`}
-                    onClick={() => setMainImage(imgSrc)}
-                  />
-                )
-              )}
+              {images.map((imgSrc, i) => (
+                <img
+                  key={i}
+                  src={imgSrc}
+                  alt="thumb"
+                  className={`pd-thumb ${mainImage === imgSrc ? "active" : ""}`}
+                  onClick={() => {
+                    setMainImage(imgSrc);
+                    setImgIndex(i);
+                    resetZoom();
+                  }}
+                />
+              ))}
             </div>
           </div>
 
-          {/* RIGHT SIDE PRODUCT INFO */}
+          {/* RIGHT SIDE INFO */}
           <div className="pd-info">
             <h1 className="pd-title">{product.name}</h1>
             <p className="pd-brand">{product.brand}</p>
@@ -138,7 +198,7 @@ export default function ProductDetails() {
                   className={`pd-like ${liked ? "liked" : ""}`}
                   onClick={() => setLiked(!liked)}
                 >
-                  <FaHeart />
+                  {liked ? <FaHeart /> : <FaRegHeart />}
                 </button>
                 <button className="pd-share" onClick={handleShare}>
                   <FiShare2 />
@@ -194,25 +254,28 @@ export default function ProductDetails() {
         </div>
       </div>
 
-      {/* ZOOM POPUP */}
+      {/* FULLSCREEN ZOOM */}
       {zoomOpen && (
-        <div className="zoom-overlay" onClick={() => setZoomOpen(false)}>
+        <div
+          className="zoom-overlay"
+          onClick={() => setZoomOpen(false)}
+          onWheel={(e) => {
+            e.preventDefault();
+            const step = 0.15;
+            const newZoom = zoomLevel + (e.deltaY < 0 ? step : -step);
+            setZoomLevel(Math.min(Math.max(newZoom, 1), 4));
+            setTranslate({ x: 0, y: 0 });
+          }}
+        >
+          {/* LEFT / RIGHT buttons */}
+          <button className="zoom-prev" onClick={(e) => { e.stopPropagation(); showPrevImage(); }}>❮</button>
+          <button className="zoom-next" onClick={(e) => { e.stopPropagation(); showNextImage(); }}>❯</button>
 
           {/* ZOOM BUTTONS */}
-          <div
-            className="zoom-controls"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="zoom-controls" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => setZoomLevel((z) => Math.min(z + 0.3, 4))}>+</button>
             <button onClick={() => setZoomLevel((z) => Math.max(z - 0.3, 1))}>-</button>
-            <button className="zoom-reset-btn"
-              onClick={() => {
-                setZoomLevel(1);
-                setTranslate({ x: 0, y: 0 });
-              }}
-            >
-              Clear
-            </button>
+            <button className="zoom-reset-btn" onClick={resetZoom}>Clear</button>
           </div>
 
           {/* DRAGGABLE IMAGE */}
@@ -222,7 +285,7 @@ export default function ProductDetails() {
             className="zoom-image-view"
             style={{
               transform: `translate(${translate.x}px, ${translate.y}px) scale(${zoomLevel})`,
-              cursor: zoomLevel > 1 ? "grab" : "default",
+              cursor: zoomLevel > 1 ? (isDragging ? "grabbing" : "grab") : "default",
             }}
             onMouseDown={startDrag}
             onMouseMove={duringDrag}
