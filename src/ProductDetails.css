@@ -12,7 +12,7 @@
 
 /* BACK BUTTON */
 .pd-back {
-  background: none;
+  background:blue;
   border: none;
   font-size: 18px;
   margin-bottom: 15px;
@@ -54,9 +54,9 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.5);
+  background:greenyellow;
   border: none;
-  color: white;
+  color:black;
   font-size: 28px;
   padding: 8px 12px;
   cursor: pointer;
@@ -66,11 +66,11 @@
 
 .pd-main-prev:hover,
 .pd-main-next:hover {
-  background: black;
+  background: grey;
 }
 
-.pd-main-prev { left: 10px; }
-.pd-main-next { right: 10px; }
+.pd-main-prev { left: 30px; }
+.pd-main-next { right: 30px; }
 
 /* THUMBNAILS */
 .pd-thumbnails {
@@ -219,10 +219,10 @@
 /* ADD TO CART + BUY BUTTONS */
 .pd-footer {
   display: flex;
-  gap: 45px;
+  gap: 25px;
   margin-top: 40px;
   width:400px;
-  margin-left: 60px;
+ 
 }
 
 .pd-addcart {
@@ -257,7 +257,7 @@
 
 /* FULL SCREEN ZOOM OVERLAY */
 .zoom-overlay {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
@@ -291,7 +291,7 @@
   position: absolute;
   top: 50%;
   font-size: 40px;
-  color: white;
+  color: brown;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -301,8 +301,8 @@
 
 .zoom-prev:hover,
 .zoom-next:hover {
-  background: rgba(255,255,255,0.2);
-  transform: translateY(-50%) scale(1.15);
+  background:gray;
+  /* transform: translateY(50%) scale(1.15); */
 }
 
 .zoom-prev { left: 20px; }

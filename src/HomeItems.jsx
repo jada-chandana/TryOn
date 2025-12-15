@@ -20,6 +20,7 @@ import Ear1 from "./assets/ear1.webp";
 import Ear2 from "./assets/ear2.webp";
 import aspires2 from "../src/images/aspires2.png";
 import Payments from "./images/payments accepted.PNG";
+import Logobox from '../src/images/Jewellerybox.png';
 
 // ⭐ Product List
 const Necklace = [
@@ -29,7 +30,7 @@ const Necklace = [
     actualPrice: 1999,
     price: 150,
     image: Rednecklace,
-    images: [Rednecklace, aspires2],
+    images: [Rednecklace, Logobox, aspires2],
   },
   {
     id: 2,
@@ -37,7 +38,7 @@ const Necklace = [
     actualPrice: 1200,
     price: 199,
     image: Bluenecklace,
-    images: [Bluenecklace, aspires2],
+    images: [Bluenecklace, Logobox, aspires2],
   },
   {
     id: 3,
@@ -45,7 +46,7 @@ const Necklace = [
     actualPrice: 1990,
     price: 199,
     image: Necklaces,
-    images: [Necklaces, aspires2],
+    images: [Necklaces,Logobox, aspires2],
   },
   {
     id: 4,
@@ -53,7 +54,7 @@ const Necklace = [
     actualPrice: 1200,
     price: 165,
     image: Rednecklace,
-    images: [Ear2, aspires2],
+    images: [Ear2, Logobox, aspires2],
   },
   {
     id: 5,
@@ -61,7 +62,7 @@ const Necklace = [
     actualPrice: 1190,
     price: 201,
     image: Ear1,
-    images: [Ear1, aspires2],
+    images: [Ear1, Logobox, aspires2],
   },
   {
     id: 6,
@@ -69,7 +70,7 @@ const Necklace = [
     actualPrice: 1190,
     price: 201,
     image: Neck1,
-    images: [Neck1, aspires2],
+    images: [Neck1, Logobox, aspires2],
   },
   {
     id: 7,
@@ -77,7 +78,7 @@ const Necklace = [
     actualPrice: 1290,
     price: 165,
     image: Ear1,
-    images: [Ear1, aspires2],
+    images: [Ear1, Logobox, aspires2],
   },
   {
     id: 8,
@@ -85,7 +86,7 @@ const Necklace = [
     actualPrice: 1290,
     price: 189,
     image: Neck2,
-    images: [Neck2, aspires2],
+    images: [Neck2, Logobox, aspires2],
   },
   {
     id: 9,
@@ -93,7 +94,7 @@ const Necklace = [
     actualPrice: 890,
     price: 201,
     image: Neck3,
-    images: [Neck3, aspires2],
+    images: [Neck3, Logobox, aspires2],
   },
   {
     id: 10,
@@ -101,7 +102,7 @@ const Necklace = [
     actualPrice: 990,
     price: 201,
     image: Neck4,
-    images: [Neck4, aspires2],
+    images: [Neck4, Logobox, aspires2],
   },
   {
     id: 11,
@@ -109,7 +110,7 @@ const Necklace = [
     actualPrice: 1990,
     price: 201,
     image: Neck5,
-    images: [Neck5, aspires2],
+    images: [Neck5, Logobox, aspires2],
   },
   {
     id: 12,
@@ -117,7 +118,7 @@ const Necklace = [
     actualPrice: 1089,
     price: 190,
     image: Ear2,
-    images: [Ear2, aspires2],
+    images: [Ear2, Logobox, aspires2],
   },
 ];
 

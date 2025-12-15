@@ -17,6 +17,7 @@ import goldchain7 from "../src/images/goldchain7.jpg";
 import goldchain8 from "../src/images/goldchain8.jpg";
 import aspires2 from "../src/images/aspires2.png";
 import Payments from './images/payments accepted.PNG';
+import Box from "../src/images/Jewellerybox.png";
 
 
 
@@ -31,7 +32,7 @@ const products = [
     rating: 5,
     reviews: 98,
 
-    images: [ball, goldchain1, goldchain2, aspires2], // 👈 multiple images here
+    images: [ball, goldchain1, goldchain2,Box,aspires2], // 👈 multiple images here
   },
   {
     id: 2,
@@ -42,7 +43,7 @@ const products = [
     save: "Save up to 90%",
     rating: 4,
     reviews: 125,
-    images: [goldchain1, goldchain3, goldchain5, aspires2], // 👈 multiple
+    images: [goldchain1, goldchain3, goldchain5, Box, aspires2], // 👈 multiple
   },
   {
     id: 3,
@@ -53,7 +54,7 @@ const products = [
     save: "Save up to 85%",
     rating: 4.8,
     reviews: 152,
-    images: [goldchain2, goldchain4, aspires2],
+    images: [goldchain2, goldchain4, Box, aspires2],
   },
   {
     id: 4,
@@ -64,7 +65,7 @@ const products = [
     save: "Save up to 80%",
     rating: 4.5,
     reviews: 112,
-    images: [goldchain3, goldchain7, aspires2],
+    images: [goldchain3, goldchain7, Box, aspires2],
   },
 ];
 
@@ -95,15 +96,9 @@ function Necklaces() {
 
       {/* ✅ BHIM UPI Section */}
       <div className="upi-section">
-        <h3>💰 Secure Payments via BHIM UPI</h3>
-        <p>Pay easily using any UPI app like PhonePe, Google Pay, or Paytm.</p>
-
         <div className="payments-container">
           <img src={Payments} alt="Payments Accepted" className="payments-img" />
         </div>
-
-
-        <p className="upi-id">Our UPI ID: <strong>glowgems@upi</strong></p>
       </div>
     </div>
 
