@@ -102,8 +102,6 @@ function Necklaces() {
           <img src={Payments} alt="Payments Accepted" className="payments-img" />
         </div>
 
-
-        <p className="upi-id">Our UPI ID: <strong>glowgems@upi</strong></p>
       </div>
     </div>
 
