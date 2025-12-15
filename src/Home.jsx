@@ -1,48 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import Marque from './assets/marque.png';
-import Bannerimage from './images/Luxury4.png';
-
-import Bannerimage4 from './assets/Luxury4.png';
-import Bannerimage1 from './assets/Luxury1.png';
-import Bannerimage2 from './assets/Luxury2.png';
-import Bannerimage3 from './assets/Luxury3.png';
 import VideoReels from './VideoReels';
-import Banner1 from './assets/Aspire1.webp';
-import Banner2 from './assets/aspire2.webp';
-import Banner3 from './assets/aspire3.webp';
-import MobileImage from './images/Mobileview1.png';
-import MobileImage1 from './images/Mobileview.png';
-import MobileImage2 from './images/Mobileview2.png';
-// import MobileImage3 from './images/Mobileview3.png';
 import './Home.css';
-import PopUp from './PopUp';
-import Navbar from './Navbar';
 import WhatsappButton from './WhatsappButton';
 
-
 export const Home = () => {
-  // Desktop slider images
-  const desktopImages = [
-    { Image: Bannerimage4 },
-    { Image: Bannerimage1 },
-    { Image: Bannerimage2 },
-    { Image: Bannerimage3 },
-    { Image: Bannerimage3 },
-
-  ];
-
-  // Mobile slider images (same image 3 times)
-  const mobileImages = [
-    { Image: MobileImage },
-    { Image: MobileImage1 },
-    { Image: MobileImage2 },
-    // { Image: MobileImage3 }
-  ];
-
+  const [desktopImages, setDesktopImages] = useState([]);
+  const [mobileImages, setMobileImages] = useState([]);
   const [current, setCurrent] = useState(0);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
-  // Detect window resize
+  // 🔹 Detect window resize
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 768);
@@ -51,63 +18,77 @@ export const Home = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Auto slide every 3 seconds
+  // 🔹 Fetch banners from API
+  useEffect(() => {
+    fetch('https://jewellery.aspireths.com/api/banner/all')
+      .then(res => res.json())
+      .then(data => {
+        const websiteBanners = data
+          .filter(item => item.platform === 'website')
+          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        const mobileBanners = data
+          .filter(item => item.platform === 'mobile')
+          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        setDesktopImages(websiteBanners);
+        setMobileImages(mobileBanners);
+      })
+      .catch(err => console.error('Banner API error:', err));
+  }, []);
+
+  // 🔹 Auto slide every 3 seconds
   useEffect(() => {
     const images = isMobile ? mobileImages : desktopImages;
+    if (images.length === 0) return;
+
     const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % images.length);
+      setCurrent(prev => (prev + 1) % images.length);
     }, 3000);
+
     return () => clearInterval(timer);
-  }, [isMobile]);
+  }, [isMobile, desktopImages, mobileImages]);
 
   const activeImages = isMobile ? mobileImages : desktopImages;
 
   return (
     <>
       <div className="secondImage">
-        {/* <PopUp /> */}
-        <ul>
-          <li style={{ listStyle: 'none' }}>
-            <img
-              src={activeImages[current].Image}
-              alt="slider"
-              style={{
-                width: '100%',
-                height: 'auto',
-                objectFit: 'cover',
-                transition: '0.6s ease-in-out',
-              }}
-            />
-          </li>
-        </ul>
+        {activeImages.length > 0 && (
+          <img
+            src={activeImages[current].bannerImage}
+            alt={activeImages[current].title}
+            style={{
+              width: '100%',
+              height: 'auto',
+              objectFit: 'cover',
+              transition: '0.6s ease-in-out',
+            }}
+          />
+        )}
       </div>
 
-      {/* <div className="quote">
-        <p>“Where Shine Meets Savings ------</p>
-        <p>Fresh from Our Factory to Your Collection at Manufacturing cost.”</p>
-      </div> */}
       <div className="marquee-container">
-        <marquee behavior="scroll" direction="left" scrollamount="9" className="marquee-text">
-          Limited Stock Available ––– Order Now! &nbsp; &nbsp; ✨ Flat 80% Discount ✨
+        <marquee
+          behavior="scroll"
+          direction="left"
+          scrollamount="9"
+          className="marquee-text"
+        >
+          Limited Stock Available ––– Order Now! &nbsp; ✨ Flat 80% Discount ✨
         </marquee>
-        </div>
+      </div>
 
-        <div>
-          <p className="text">✨ Factory Price Only ✨</p>
-        </div>
+      <div>
+        <p className="text">✨ Factory Price Only ✨</p>
+      </div>
 
-        {/* Other Sections */}
-        <VideoReels />
+      {/* Video Reels section */}
+      <VideoReels />
 
-        {/* <div className="image-container">
-        <img src={Banner1} alt="Product 1" />
-        <img src={Banner2} alt="Product 2" />
-        <img src={Banner3} alt="Product 3" />
-      </div> */}
-
-        <WhatsappButton />
-      </>
-      );
+      <WhatsappButton />
+    </>
+  );
 };
 
-      export default Home;
+export default Home;

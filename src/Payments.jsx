@@ -191,13 +191,14 @@ export default function Payments() {
           </button>
 
           <iframe className="map" src={mapSrc} allowFullScreen loading="lazy"></iframe>
-
+<div className="button1">
           <button className="back-btn" onClick={() => navigate("/Cartpage")}>
             Back To Cart
           </button>
 
           <button className="next-btn" onClick={saveAddressAndNext}>Continue ➜
           </button>
+          </div>
         </div>
       )}
 
@@ -251,6 +252,7 @@ export default function Payments() {
           </div>
 
           <h2 className="payment-total">Total: ₹{total}</h2>
+          <div className="button1">
 
           <button className="back-btn" onClick={() => setStep("address")}>
             ⬅ Back
@@ -275,8 +277,9 @@ export default function Payments() {
               setStep("payment");
             }}
           >
-            Continue to Payment
+            Go to Payment
           </button>
+          </div>
         </div>
       )}
 
@@ -344,15 +347,19 @@ export default function Payments() {
           )}
 
           {paymentMode === "cod" && (
+         
             <div className="card-form">
               <p>You will pay when your order arrives.</p>
+              
               <button className="pay-btn">Confirm Order</button>
             </div>
+            
           )}
 
-          <button className="back-btn1" onClick={() => setStep("summary")}>
+          <button className="back-btn" onClick={() => setStep("summary")}>
             ⬅ Back
           </button>
+
         </div>
       )}
     </div>

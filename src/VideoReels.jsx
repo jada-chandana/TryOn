@@ -12,8 +12,6 @@ const videos = [
     { type: "mp4", src: AspireReel1 },
     { type: "mp4", src: AspireReel2 },
     { type: "mp4", src: AspireReel3 },
-    { type: "mp4", src: AspireReel1 },
-    { type: "mp4", src: AspireReel2 }
 
 ];
 

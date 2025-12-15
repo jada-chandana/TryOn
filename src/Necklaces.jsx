@@ -99,6 +99,10 @@ function Necklaces() {
         <div className="payments-container">
           <img src={Payments} alt="Payments Accepted" className="payments-img" />
         </div>
+<<<<<<< HEAD
+=======
+
+>>>>>>> sandeepATS
       </div>
     </div>
 

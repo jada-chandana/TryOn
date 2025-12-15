@@ -1,19 +1,38 @@
 /* Main layout */
 .app-layout {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    /* Full height */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Full height */
 }
 
 /* The content should grow and push footer down */
 .content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  /* ✅ ADDED: space for fixed navbar */
+  padding-top: 100px; /* desktop navbar height */
+  min-height: calc(100vh - 80px);
 }
 
-/* Optional: footer always visible and not overlapping */
+/* Tablet & mobile navbar height */
+@media (max-width: 768px) {
+  .content {
+    padding-top: 64px;
+    min-height: calc(100vh - 64px);
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .content {
+    padding-top: 60px;
+    min-height: calc(100vh - 60px);
+  }
+}
+
+/* Footer always pushed down */
 footer {
-    margin-top: auto;
+  margin-top: auto;
 }
