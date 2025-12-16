@@ -1,11 +1,8 @@
 import React, { useState } from "react";
 import ProductCard from "./ProductCard";
-//import Component from "./Component";
-
-
-// import Header from "./Header";
 import { FaHeart } from "react-icons/fa";
 import "./Necklaces.css";
+
 import ball from "../src/images/gold chain.jpg";
 import goldchain1 from "../src/images/gold chain1.jpg";
 import goldchain2 from "../src/images/goldchain2.jpg";
@@ -15,11 +12,10 @@ import goldchain5 from "../src/images/goldchain5.jpg";
 import goldchain6 from "../src/images/goldchain6.jpg";
 import goldchain7 from "../src/images/goldchain7.jpg";
 import goldchain8 from "../src/images/goldchain8.jpg";
+
 import aspires2 from "../src/images/aspires2.png";
-import Payments from './images/payments accepted.PNG';
+import Payments from "./images/payments accepted.PNG";
 import Box from "../src/images/Jewellerybox.png";
-
-
 
 const products = [
   {
@@ -31,8 +27,7 @@ const products = [
     save: "Save up to 90%",
     rating: 5,
     reviews: 98,
-
-    images: [ball, goldchain1, goldchain2,Box,aspires2], // 👈 multiple images here
+    images: [ball, goldchain1, goldchain2, Box, aspires2],
   },
   {
     id: 2,
@@ -43,7 +38,7 @@ const products = [
     save: "Save up to 90%",
     rating: 4,
     reviews: 125,
-    images: [goldchain1, goldchain3, goldchain5, Box, aspires2], // 👈 multiple
+    images: [goldchain1, goldchain3, goldchain5, Box, aspires2],
   },
   {
     id: 3,
@@ -69,43 +64,41 @@ const products = [
   },
 ];
 
-
 function Necklaces() {
   const [cart, setCart] = useState([]);
 
   const addToCart = (product) => {
     setCart([...cart, product]);
     alert(`${product.name} added to cart!`);
-
-
   };
 
   return (
-
     <div className="necklaces-page">
-      {/* <Component/> */}
-      {/* <Header /> */}
-      <h2>Export Quality Crystal Necklaces — Direct From the Factory To YOU
-        💎</h2>
+      <h2>
+        Export Quality Crystal Necklaces — Direct From the Factory To YOU 💎
+      </h2>
 
       <div className="product-grid">
         {products.map((item) => (
-          <ProductCard key={item.id} product={item} onAdd={() => addToCart(item)} />
+          <ProductCard
+            key={item.id}
+            product={item}
+            onAdd={() => addToCart(item)}
+          />
         ))}
       </div>
 
-      {/* ✅ BHIM UPI Section */}
+      {/* ✅ Payments Section */}
       <div className="upi-section">
         <div className="payments-container">
-          <img src={Payments} alt="Payments Accepted" className="payments-img" />
+          <img
+            src={Payments}
+            alt="Payments Accepted"
+            className="payments-img"
+          />
         </div>
-<<<<<<< HEAD
-=======
-
->>>>>>> sandeepATS
       </div>
     </div>
-
   );
 }
 
