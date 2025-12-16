@@ -19,7 +19,8 @@
 /* Tablet & mobile navbar height */
 @media (max-width: 768px) {
   .content {
-    padding-top: 64px;
+    
+    padding-top: 100px;
     min-height: calc(100vh - 64px);
   }
 }
@@ -27,7 +28,8 @@
 /* Small mobile */
 @media (max-width: 480px) {
   .content {
-    padding-top: 60px;
+   
+    padding-top: 100px;
     min-height: calc(100vh - 60px);
   }
 }

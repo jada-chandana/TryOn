@@ -9,6 +9,9 @@ export default function Payments() {
   const items = location.state?.items || [];
   const total = location.state?.total || 0;
 
+  const [pinLoading, setPinLoading] = useState(false);
+  const [pinError, setPinError] = useState("");
+
   const [step, setStep] = useState("address");
 
   // ⭐ Load saved address
@@ -23,17 +26,12 @@ export default function Payments() {
   // ⭐ Address state
   const [address, setAddress] = useState({
     fullname: "",
+    email: "",
     mobile: "",
-    altmobile: "",
-    street: "",
-    city: "",
-    state: "",
+    address: "",
     pincode: "",
+    city: "",
   });
-
-  const [mapSrc, setMapSrc] = useState(
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.50502049111!2d78.47444447456369!3d17.38504460613538!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb975f1e12f7a7%3A0x431dfaf2c187abd8!2sCharminar%2C%20Hyderabad!5e0!3m2!1sen!2sin!4v1708592350000"
-  );
 
   const handleAddressChange = (e) => {
     setAddress({
@@ -42,69 +40,64 @@ export default function Payments() {
     });
   };
 
-  // ⭐ USE CURRENT LOCATION
-  const fillCurrentLocation = () => {
-    if (!navigator.geolocation) {
-      alert("Geolocation is not supported by your browser");
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const lat = pos.coords.latitude;
-        const lng = pos.coords.longitude;
-
-        setMapSrc(`https://www.google.com/maps?q=${lat},${lng}&z=15&output=embed`);
-
-        const response = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`
-        );
-        const data = await response.json();
-
-        const add = data.address;
-
-        setAddress((prev) => ({
-          ...prev,
-          street: add.road || "",
-          city: add.city || add.town || add.village || "",
-          state: add.state || "",
-          pincode: add.postcode || "",
-        }));
-      },
-      () => {
-        alert("Failed to fetch your location");
-      }
-    );
-  };
-
   // ⭐ Clear Address
   const clearAddress = () => {
     setAddress({
       fullname: "",
+      email: "",
       mobile: "",
-      altmobile: "",
-      street: "",
-      city: "",
-      state: "",
+      address: "",
       pincode: "",
+      city: "",
     });
-
     localStorage.removeItem("userAddress");
   };
 
   // ⭐ Save Address
   const saveAddressAndNext = () => {
     if (!address.fullname) return alert("Enter your full name");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address.email))
+      return alert("Enter valid email address");
     if (!/^\d{10}$/.test(address.mobile))
-      return alert("Mobile number must be exactly 10 digits");
-    if (!address.street) return alert("Enter your street address");
-    if (!address.city) return alert("Enter your city");
-    if (!address.state) return alert("Enter your state");
-    if (!address.pincode) return alert("Enter pincode");
+      return alert("Mobile number must be 10 digits");
+    if (!address.address) return alert("Enter address");
+    if (!/^\d{6}$/.test(address.pincode))
+      return alert("Enter valid 6-digit pincode");
+    if (!address.city) return alert("City not found for this pincode");
 
     localStorage.setItem("userAddress", JSON.stringify(address));
-
     setStep("summary");
+  };
+
+  const fetchCityByPincode = async (pincode) => {
+    if (!/^\d{6}$/.test(pincode)) {
+      setPinError("Enter valid 6-digit pincode");
+      setAddress((prev) => ({ ...prev, city: "" }));
+      return;
+    }
+    try {
+      setPinLoading(true);
+      setPinError("");
+      const res = await fetch(
+        `https://api.postalpincode.in/pincode/${pincode}`
+      );
+      const data = await res.json();
+      if (data[0].Status !== "Success") {
+        setPinError("Please enter correct pincode");
+        setAddress((prev) => ({ ...prev, city: "" }));
+        return;
+      }
+      const postOffice = data[0].PostOffice[0];
+      setAddress((prev) => ({
+        ...prev,
+        city: postOffice.District,
+      }));
+    } catch {
+      setPinError("Failed to fetch city");
+      setAddress((prev) => ({ ...prev, city: "" }));
+    } finally {
+      setPinLoading(false);
+    }
   };
 
   const [paymentMode, setPaymentMode] = useState("");
@@ -132,48 +125,29 @@ export default function Payments() {
           />
 
           <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            className="input-box"
+            value={address.email}
+            onChange={handleAddressChange}
+          />
+
+          <input
             type="tel"
             name="mobile"
-            placeholder="Mobile Number (10 digits)"
+            placeholder="Mobile Number"
             className="input-box"
             value={address.mobile}
             onChange={handleAddressChange}
             maxLength={10}
           />
 
-          <input
-            type="text"
-            name="altmobile"
-            placeholder="Alternate Mobile Number (Optional)"
+          <textarea
+            name="address"
+            placeholder="Address"
             className="input-box"
-            value={address.altmobile}
-            onChange={handleAddressChange}
-          />
-
-          <input
-            type="text"
-            name="street"
-            placeholder="House No / Street"
-            className="input-box"
-            value={address.street}
-            onChange={handleAddressChange}
-          />
-
-          <input
-            type="text"
-            name="city"
-            placeholder="City"
-            className="input-box"
-            value={address.city}
-            onChange={handleAddressChange}
-          />
-
-          <input
-            type="text"
-            name="state"
-            placeholder="State"
-            className="input-box"
-            value={address.state}
+            value={address.address}
             onChange={handleAddressChange}
           />
 
@@ -183,25 +157,37 @@ export default function Payments() {
             placeholder="Pincode"
             className="input-box"
             value={address.pincode}
-            onChange={handleAddressChange}
+            maxLength={6}
+            onChange={(e) => {
+              const pin = e.target.value.replace(/\D/g, "");
+              setAddress({ ...address, pincode: pin });
+              if (pin.length === 6) fetchCityByPincode(pin);
+              else setAddress((prev) => ({ ...prev, city: "" }));
+            }}
           />
 
-          <button className="location-btn" onClick={fillCurrentLocation}>
-            📍 Use Current Location
-          </button>
+          <input
+            type="text"
+            name="city"
+            placeholder="City"
+            className="input-box"
+            value={address.city}
+            readOnly
+          />
 
-          <iframe className="map" src={mapSrc} allowFullScreen loading="lazy"></iframe>
-<div className="button1">
-          <button className="back-btn" onClick={() => navigate("/Cartpage")}>
-            Back To Cart
-          </button>
+          {pinLoading && <p className="info">Fetching city...</p>}
+          {pinError && <p className="error">{pinError}</p>}
 
-          <button className="next-btn" onClick={saveAddressAndNext}>Continue ➜
-          </button>
+          <div className="button1">
+            <button className="back-btn" onClick={() => navigate("/Cartpage")}>
+              Back To Cart
+            </button>
+            <button className="next-btn" onClick={saveAddressAndNext}>
+              Continue ➜
+            </button>
           </div>
         </div>
       )}
-
       {/* STEP 2: SUMMARY */}
       {step === "summary" && (
         <div className="section">
@@ -211,23 +197,14 @@ export default function Payments() {
             <h4>Deliver to:</h4>
 
             {address.fullname && <p>{address.fullname}</p>}
-            {address.mobile && <p>Mobile: {address.mobile}</p>}
-            {address.altmobile && <p>Alternate: {address.altmobile}</p>}
-            {(address.street || address.city) && (
+            {address.email && <p>{address.email}</p>}
+            {address.mobile && <p>Mobile: {address.mobile}</p>} {/* ✅ FIX */}
+            {address.address && <p>{address.address}</p>}
+            {(address.city || address.pincode) && (
               <p>
-                {address.street}
-                {address.street && address.city ? ", " : ""}
-                {address.city}
+                {address.city} {address.pincode && `- ${address.pincode}`}
               </p>
             )}
-            {(address.state || address.pincode) && (
-              <p>
-                {address.state}
-                {address.state && address.pincode ? " - " : ""}
-                {address.pincode}
-              </p>
-            )}
-
             <button className="add_Edit" onClick={() => setStep("address")}>
               Edit
             </button>
@@ -254,31 +231,33 @@ export default function Payments() {
           <h2 className="payment-total">Total: ₹{total}</h2>
           <div className="button1">
 
-          <button className="back-btn" onClick={() => setStep("address")}>
-            ⬅ Back
-          </button>
+            <button className="back-btn" onClick={() => setStep("address")}>
+              ⬅ Back
+            </button>
 
-          {/* ⭐ IMPORTANT — Updated Address Check Added */}
-          <button
-            className="next-btn"
-            onClick={() => {
-              if (
-                !address.fullname ||
-                !address.mobile ||
-                !address.street ||
-                !address.city ||
-                !address.state ||
-                !address.pincode
-              ) {
-                alert("Please fill your address before proceeding.");
-                setStep("address"); // redirect to address
-                return;
-              }
-              setStep("payment");
-            }}
-          >
-            Go to Payment
-          </button>
+            {/* ⭐ IMPORTANT — Updated Address Check Added */}
+            <button
+              className="next-btn"
+              onClick={() => {
+                if (
+                  !address.fullname ||
+                  !address.email ||
+                  !address.mobile ||
+                  !address.address ||
+                  !address.pincode ||
+                  !address.city
+
+                ) {
+                  alert("Please fill your address before proceeding.");
+                  setStep("address");
+                  return;
+                }
+
+                setStep("payment");
+              }}
+            >
+              Go to Payment
+            </button>
           </div>
         </div>
       )}
@@ -347,13 +326,13 @@ export default function Payments() {
           )}
 
           {paymentMode === "cod" && (
-         
+
             <div className="card-form">
               <p>You will pay when your order arrives.</p>
-              
+
               <button className="pay-btn">Confirm Order</button>
             </div>
-            
+
           )}
 
           <button className="back-btn" onClick={() => setStep("summary")}>

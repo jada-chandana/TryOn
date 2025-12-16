@@ -1,8 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import AspireReel from './assets/Videos/AspireReel1.mp4';
 import AspireReel1 from './assets/Videos/AspireReel2.mp4';
-import AspireReel2 from './assets/Videos/AspireReel3.mp4';
-import AspireReel3 from './assets/Videos/AspireReel4.mp4';
+import AspireReel2 from './assets/Videos/AspireReel5.mp4';
+import AspireReel5 from './assets/Videos/AspireReel3.mp4';
+import AspireReel4 from './assets/Videos/AspireReel6.mp4';
+
 
 import "./VideoReels.css";
 
@@ -11,7 +13,8 @@ const videos = [
     { type: "mp4", src: AspireReel },
     { type: "mp4", src: AspireReel1 },
     { type: "mp4", src: AspireReel2 },
-    { type: "mp4", src: AspireReel3 },
+    { type: "mp4", src: AspireReel5 },
+    { type: "mp4", src: AspireReel4 },
 
 ];
 
