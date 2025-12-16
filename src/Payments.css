@@ -322,25 +322,20 @@ h2 {
   font-weight: 600;
  
 }
-
-<<<<<<< HEAD
-/* Small Mobile (Max 360px) */
-@media (max-width: 360px) {
-  .add_Edit {
-    margin-left: 100px;
-    margin-top: 5px;
-    padding: 6px 8px;
-    font-size: 10px;
-=======
+/* =============================
+   BUTTON HOVER
+============================= */
 .add_Edit:hover {
   background-color: yellow;
   color: black;
 }
 
-/* CLEAR ADDRESS BUTTON */
+/* =============================
+   CLEAR ADDRESS BUTTON
+============================= */
 .clear-btn {
- background-color:  gray;      /* red */
-  color:black;
+  background-color: gray;
+  color: black;
   padding: 10px 18px;
   font-size: 15px;
   font-weight: 600;
@@ -349,8 +344,6 @@ h2 {
   cursor: pointer;
   transition: 0.3s ease;
   margin-top: 10px;
-
- 
 }
 
 .clear-btn:hover {
@@ -359,11 +352,22 @@ h2 {
 }
 
 /* =============================
-   MOBILE RESPONSIVE
+   SMALL MOBILE (MAX 360px)
+============================= */
+@media (max-width: 360px) {
+  .add_Edit {
+    margin-left: 100px;
+    margin-top: 5px;
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+}
+
+/* =============================
+   MOBILE RESPONSIVE (TABLET & BELOW)
 ============================= */
 @media (max-width: 768px) {
   .add_Edit {
-
     margin-left: 250px;
   }
 
@@ -371,38 +375,21 @@ h2 {
     width: 40%;
     padding: 12px;
     font-size: 15px;
-    
   }
-  .clear-btn:hover {
-  background: yellow;
-  color: black;
-}
-
-.add_Edit:hover {
-  background-color: yellow;
-  color: black;
-}
-}
-
-
-
-
-@media (max-width: 768px) {
 
   .button1 {
     display: flex;
-    flex-direction: row;       /* side by side */
-    justify-content: center;   /* center the buttons */
-    gap: 12px;                 /* space between buttons */
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
     margin-top: 20px;
   }
 
   .button1 .back-btn,
   .button1 .next-btn {
-    width: 45%;                /* roughly half width each */
+    width: 45%;
     padding: 12px 0;
     font-size: 15px;
     text-align: center;
->>>>>>> sandeepATS
   }
 }

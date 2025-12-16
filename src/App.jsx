@@ -8,7 +8,6 @@ import About from "./About";
 import Cartpage from "./Cartpage";
 import ProductDetails from "./ProductDetails";
 import Bracelets from "./Bracelets";
-import Component from "./Component";
 import Navbar from "./Navbar";
 import Home from "./Home";
 import HomeItems from "./HomeItems";
@@ -28,7 +27,7 @@ function App() {
     <>
       <div className="app-layout">
         <Router>
-          <Component />
+          
           <Navbar />
           <div className="content">
             <Routes>

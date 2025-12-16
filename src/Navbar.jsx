@@ -10,7 +10,7 @@ import { FaUser, FaShoppingCart } from "react-icons/fa";
 import logo from "./images/Brandstorelogo.webp";
 import "./Navbar.css";
 import { useSelector } from "react-redux";
-
+import Component from "./Component";
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
@@ -35,6 +35,7 @@ const Navbar = () => {
 
   return (
     <nav className={`navbar ${menuOpen ? "open" : ""}`}>
+      <Component />
       <div className="nav-container">
 
         {/* Logo */}
