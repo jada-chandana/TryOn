@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import axios from "axios";
 import ProductCard from "./ProductCard";
 import "./Products.css";
-
+const BASE_URL = import.meta.env.VITE_BASE_URL; // ✅ from .env
 
 function Products() {
     const { category } = useParams(); // Necklaces, Rings, etc.
@@ -18,7 +18,7 @@ function Products() {
         try {
             setLoading(true);
             const res = await axios.get(
-                "https://jewellery.aspireths.com/api/subcategories"
+              ` ${BASE_URL}/api/subcategories`
             );
 
             // 🔥 Filter based on URL category

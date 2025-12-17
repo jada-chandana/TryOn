@@ -7,8 +7,6 @@ import { useDispatch } from "react-redux";
 import { addItem } from "./redux/cartSlice";
 import "./HomeItems.css";
 
-import Payments from "./images/payments accepted.PNG";
-
 const BASE = import.meta.env.VITE_BASE_URL;
 
 const Addcart = () => {

@@ -11,7 +11,7 @@ export default function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
+  
   const [product, setProduct] = useState(null);
   const [liked, setLiked] = useState(false);
   const [rating, setRating] = useState(0);
