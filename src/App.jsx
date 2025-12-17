@@ -1,13 +1,12 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "./Login";
-import Necklaces from "./Necklaces";
+
 import ProductCard from "./ProductCard";
-import Earrings from "./Earrings";
-import Rings from "./Rings";
+
 import About from "./About";
 import Cartpage from "./Cartpage";
 import ProductDetails from "./ProductDetails";
-import Bracelets from "./Bracelets";
+
 import Navbar from "./Navbar";
 import Home from "./Home";
 import HomeItems from "./HomeItems";
@@ -20,8 +19,9 @@ import ContactUs from "./ContactUs";
 import Footer from './Footer';
 import FAQsPage from './Faqs';
 import InvalidOrder from "./InvalidOrder";
+import Products from "./Products";
 import "./App.css";
-
+import PaymentsLogos from './PaymentsLogos';
 function App() {
   return (
     <>
@@ -34,15 +34,14 @@ function App() {
               {/* Main Routes */}
               <Route path="/ProductCard" element={<ProductCard />} />
               <Route path="/Login" element={<Login />} />
-              <Route path="/Necklaces" element={<Necklaces />} />
-              <Route path="/Earrings" element={<Earrings />} />
-              <Route path="/Rings" element={<Rings />} />
+              
               <Route path="/About" element={<About />} />
               <Route path="/product/:id" element={<ProductDetails />} />
-              <Route path="/Bracelets" element={<Bracelets />} />
+             
               <Route path="/Cartpage" element={<Cartpage />} />
               <Route path="/ContactUs" element={<ContactUs />} />
               <Route path="/Orders" element={<Orderstatus />} />
+              <Route path="/products/:category" element={<Products />} />
 
               {/* Offers */}
               <Route path="/offers1" element={<OffersPage />} />
@@ -84,7 +83,7 @@ function App() {
               />
             </Routes>
           </div>
-
+          <PaymentsLogos />
           <Footer />
         </Router>
       </div>

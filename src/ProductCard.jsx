@@ -1,19 +1,15 @@
 import React, { useState } from "react";
 import { FaHeart, FaStar, FaShareAlt } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-
-
-import { useDispatch } from "react-redux";               
-import { addItem } from "./redux/cartSlice.js";          // ✅ Corrected path
-
+import { useDispatch } from "react-redux";
+import { addItem } from "./redux/cartSlice.js";
 import "./ProductCard.css";
 
 function ProductCard({ product }) {
   const [liked, setLiked] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
-  const [userRating, setUserRating] = useState(product.rating || 0);
   const navigate = useNavigate();
-  const dispatch = useDispatch();                        
+  const dispatch = useDispatch();
 
   // ❤️ Toggle Like
   const toggleLike = () => {
@@ -33,79 +29,45 @@ function ProductCard({ product }) {
       });
     } else {
       navigator.clipboard.writeText(url);
-      alert("Product link copied to clipboard!");
+      alert("Product link copied!");
     }
   };
 
-  // ⭐ Clickable Star Rating
-  const renderStars = (rating) => {
-    const stars = [];
-    for (let i = 1; i <= 5; i++) {
-      stars.push(
-        <FaStar
-          key={i}
-          className={`star ${i <= rating ? "filled" : ""}`}
-          onClick={() => setUserRating(i)}
-        />
-      );
-    }
-    return stars;
+  // ⭐ Dummy rating (API doesn't provide it yet)
+  const renderStars = (rating = 4) => {
+    return [...Array(5)].map((_, i) => (
+      <FaStar key={i} className={i < rating ? "star filled" : "star"} />
+    ));
   };
 
-  // 🛒 Add to Cart (Redux + LocalStorage fallback)
+  // 🛒 Add to Cart
   const handleAddToCart = () => {
-    // Dispatch to Redux
-    dispatch(addItem({
-      id: product.id,
-      name: product.name,
-      brand: product.brand || "",
-      img: product.images?.[0] || product.img || "",
-      price: Number(product.price) || 0,
-      qty: 1,
-    }));
-
-    // Update localStorage
-    const existingCart = JSON.parse(localStorage.getItem("cartItems")) || [];
-    const existingItem = existingCart.find((item) => item.id === product.id);
-    if (existingItem) {
-      existingItem.qty = (existingItem.qty || 1) + 1;
-    } else {
-      existingCart.push({
+    dispatch(
+      addItem({
         id: product.id,
         name: product.name,
-        brand: product.brand || "",
-        img: product.images?.[0] || product.img || "",
-        price: Number(product.price) || 0,
+        brand: product.brand,
+        img: product.image,
+        price: product.price,
         qty: 1,
-      });
-    }
-    localStorage.setItem("cartItems", JSON.stringify(existingCart));
+      })
+    );
 
-    // Dispatch custom event for CartPage listener
-    window.dispatchEvent(new Event("cartUpdated"));
-
-    alert(`${product.name} added to your cart! 🛒`);
+    alert(`${product.name} added to cart 🛒`);
   };
 
-  // 👀 Navigate to Product Details
+  // 👀 View Product
   const viewProduct = () => {
     localStorage.setItem("selectedProduct", JSON.stringify(product));
     navigate(`/product/${product.id}`);
   };
 
-  const mainImage =
-    product.images && product.images.length > 0 ? product.images[0] : product.img;
-
   return (
     <div className="product-card">
-      <div
-        className="image-container"
-        onClick={viewProduct}
-        style={{ cursor: "pointer" }}
-      >
-        <img src={mainImage} alt={product.name} className="product-image" />
+      <div className="image-container" onClick={viewProduct}>
+        <img src={product.image} alt={product.name} />
 
-        {/* ❤️ Like Button */}
+        {/* ❤️ Like */}
         <FaHeart
           className={`heart-icon1 ${liked ? "liked" : ""}`}
           onClick={(e) => {
@@ -114,15 +76,20 @@ function ProductCard({ product }) {
           }}
         />
 
-        {/* 🔗 Share Button */}
-        <div className="share-btn1" onClick={(e) => { e.stopPropagation(); handleShare(); }}>
-          <FaShareAlt className="share-icon" />
+        {/* 🔗 Share */}
+        <div
+          className="share-btn1"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleShare();
+          }}
+        >
+          <FaShareAlt />
         </div>
 
-        {/* ❤️ Popup message */}
         {showPopup && (
           <div className="popup-message">
-            {liked ? "Liked ❤️" : "unliked 💔"}
+            {liked ? "Liked ❤️" : "Unliked 💔"}
           </div>
         )}
       </div>
@@ -131,16 +98,12 @@ function ProductCard({ product }) {
       <p className="brand">{product.brand}</p>
 
       {/* ⭐ Rating */}
-      <div className="rating-section">
-        {renderStars(userRating)} <span>({product.reviews} reviews)</span>
-      </div>
+      <div className="rating-section">{renderStars()}</div>
 
-      {/* 💰 Prices */}
+      {/* 💰 Price */}
       <p className="price">
-        <span className="actual">₹{product.actualPrice}</span>{" "}
         <span className="discount">₹{product.price}</span>
       </p>
-      <p className="save">{product.save}</p>
 
       <button onClick={handleAddToCart} className="add-to-cart">
         Add to Cart

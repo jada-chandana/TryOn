@@ -15,7 +15,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
 
-   const totalItems = useSelector((state) => state.cart.totalItems);
+  const totalItems = useSelector((state) => state.cart.totalItems);
 
   // Load cart count whenever cart updates
   useEffect(() => {
@@ -55,10 +55,10 @@ const Navbar = () => {
         {/* Nav Links */}
         <div className={`nav-links ${menuOpen ? "active" : ""}`}>
           <NavLink to="/Home" onClick={() => setMenuOpen(false)}>Home</NavLink>
-          <NavLink to="/Necklaces" onClick={() => setMenuOpen(false)}>Necklaces</NavLink>
-          <NavLink to="/Rings" onClick={() => setMenuOpen(false)}>Rings</NavLink>
-          <NavLink to="/Bracelets" onClick={() => setMenuOpen(false)}>Bracelets</NavLink>
-          <NavLink to="/Earrings" onClick={() => setMenuOpen(false)}>Earrings</NavLink>
+          <NavLink to="/products/Necklaces">Necklaces</NavLink>
+          <NavLink to="/products/Rings">Rings</NavLink>
+          <NavLink to="/products/Earrings">Earrings</NavLink>
+          <NavLink to="/products/Bracelets">Bracelets</NavLink>
           <NavLink to="/About" onClick={() => setMenuOpen(false)}>AboutUs</NavLink>
           <NavLink to="/ContactUs" onClick={() => setMenuOpen(false)}>ContactUs</NavLink>
           <NavLink to="/TrackOrder" onClick={() => setMenuOpen(false)}>TrackOrder</NavLink>

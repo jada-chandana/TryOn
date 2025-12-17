@@ -289,11 +289,7 @@ const Addcart = () => {
         ))}
       </ul>
 
-      {/* Payments */}
-      <div className="payments-container">
-        <img src={Payments} alt="Payments Accepted" className="payments-img" />
-      </div>
-
+      
       {/* Popup */}
       {showPopup && (
         <div className="popup-overlay">
