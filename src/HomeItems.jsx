@@ -9,7 +9,7 @@ import "./HomeItems.css";
 
 import Payments from "./images/payments accepted.PNG";
 
-const BASE = "https://jewellery.aspireths.com"; // ✅ LIVE BACKEND
+const BASE = import.meta.env.VITE_BASE_URL;
 
 const Addcart = () => {
   const Navigate = useNavigate();

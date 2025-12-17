@@ -5,7 +5,6 @@ import { FaShoppingCart, FaHeart, FaRegHeart, FaStar } from "react-icons/fa";
 import { FiShare2 } from "react-icons/fi";
 import { useDispatch } from "react-redux";
 import { addItem } from "./redux/cartSlice";
-
 import "./ProductDetails.css";
 
 export default function ProductDetails() {
@@ -218,9 +217,20 @@ export default function ProductDetails() {
             </div>
 
             <div className="pd-desc">
-              <h3>Description</h3>
-              <p>{product.description || "No description available."}</p>
-            </div>
+  <h3>Description</h3>
+
+  {product.description ? (
+    <div
+      className="pd-desc-content"
+      dangerouslySetInnerHTML={{
+        __html: product.description,
+      }}
+    />
+  ) : (
+    <p>No description available.</p>
+  )}
+</div>
+
 
             <div className="pd-footer">
               <button className="pd-addcart" onClick={handleAddToCart}>
