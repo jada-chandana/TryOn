@@ -11,7 +11,7 @@ export default function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  
+
   const [product, setProduct] = useState(null);
   const [liked, setLiked] = useState(false);
   const [rating, setRating] = useState(0);
@@ -107,6 +107,42 @@ export default function ProductDetails() {
       y: e.clientY - translate.y,
     });
   };
+
+  const convertOembedToIframe = (html) => {
+    if (!html) return "";
+
+    return html.replace(
+      /<oembed url="([^"]+)"><\/oembed>/g,
+      (match, url) => {
+        let videoId = "";
+
+        // YouTube short link
+        if (url.includes("youtu.be")) {
+          videoId = url.split("youtu.be/")[1]?.split("?")[0];
+        }
+
+        // YouTube full link
+        if (url.includes("youtube.com")) {
+          const params = new URL(url).searchParams;
+          videoId = params.get("v");
+        }
+
+        if (!videoId) return "";
+
+        return `
+        <iframe
+          width="100%"
+          height="400"
+          src="https://www.youtube.com/embed/${videoId}"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      `;
+      }
+    );
+  };
+
 
   // DRAG MOVE (bounded – no background visible)
   const duringDrag = (e) => {
@@ -217,19 +253,19 @@ export default function ProductDetails() {
             </div>
 
             <div className="pd-desc">
-  <h3>Description</h3>
+              <h3>Description</h3>
 
-  {product.description ? (
-    <div
-      className="pd-desc-content"
-      dangerouslySetInnerHTML={{
-        __html: product.description,
-      }}
-    />
-  ) : (
-    <p>No description available.</p>
-  )}
-</div>
+              {product.description ? (
+                <div
+                  className="pd-desc-content"
+                  dangerouslySetInnerHTML={{
+                    __html: convertOembedToIframe(product.description),
+                  }}
+                />
+              ) : (
+                <p>No description available.</p>
+              )}
+            </div>
 
 
             <div className="pd-footer">

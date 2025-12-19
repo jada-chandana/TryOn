@@ -325,3 +325,16 @@
     height: 52px;
   }
 }
+
+
+
+
+.pd-desc-content iframe {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+.pd-desc-content figure {
+  margin: 0;
+}

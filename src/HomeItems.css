@@ -82,8 +82,8 @@
 }
 
 .share-icon {
-  font-size: 20px;
-  color: #1cca76;
+  font-size: 1.4rem;
+  color: rgb(43,223,43);
   transition: 0.3s ease;
 }
 

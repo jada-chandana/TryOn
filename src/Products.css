@@ -5,7 +5,7 @@
 .necklaces-page {
   width: 100%;
   min-height: 100vh;
-  background-color: #ffffff;
+  background-color:#f8f7f4;
 }
 
 /* Page Heading */
@@ -13,54 +13,34 @@
   text-align: center;
   margin-top: 70px;
   padding: 0 15px;
-  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-size: clamp(1.3rem, 3vw, 2rem);
   font-weight: 600;
-  color: #222;
+  color:#970c10;
+  /* background-color: #c1a37f; */
 }
 
 /* ===============================
-   PRODUCT GRID (RESPONSIVE)
+   PRODUCT GRID (4 ITEMS PER ROW)
 ================================= */
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 20px;
-  padding: 20px 15px 40px;
-  max-width: 1200px;
+  grid-template-columns: repeat(4, 1fr);  /* 🔥 FIXED 4 PER ROW */ 
+  gap: 35px;
+  padding: 30px 20px 50px;
+  max-width: 1400px;  /* 🔥 wider container */
   margin: auto;
 }
 
 /* ===============================
-   PRODUCT CARD
-================================= */
-
-.product-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border: 1px solid #e6e6e6;
-  border-radius: 14px;
-  padding: 14px;
-  background-color: #ffffff;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-}
-
-/* ===============================
-   IMAGE CROPPING (IMPORTANT)
+   IMAGE STYLE (SHORTER & WIDER)
 ================================= */
 
 .product-card img {
   width: 100%;
-  height: 200px;
-  object-fit: cover;      /* 🔥 CROPS IMAGE */
-  border-radius: 12px;
+  height: 230px;  /* 🔥 reduced height */
+  object-fit: cover;
+  border-radius: 14px;
   background-color: #f5f5f5;
 }
 
@@ -69,7 +49,7 @@
 ================================= */
 
 .product-card h3 {
-  margin: 10px 0 5px;
+  margin: 12px 0 6px;
   font-size: 1rem;
   font-weight: 600;
   color: #222;
@@ -79,7 +59,7 @@
 .product-card .brand {
   font-size: 0.85rem;
   color: #777;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 /* ===============================
@@ -87,7 +67,7 @@
 ================================= */
 
 .price {
-  margin: 8px 0 10px;
+  margin: 10px 0 12px;
 }
 
 .price .actual {
@@ -100,7 +80,7 @@
 .price .discount {
   color: #d32f2f;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 
 /* ===============================
@@ -112,8 +92,8 @@ button {
   background-color: #c1a37f;
   border: none;
   color: #ffffff;
-  padding: 10px;
-  border-radius: 10px;
+  padding: 12px;
+  border-radius: 12px;
   font-size: 0.95rem;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -124,55 +104,33 @@ button:hover {
 }
 
 /* ===============================
-   UPI / PAYMENTS SECTION
+   RESPONSIVE BREAKPOINTS
 ================================= */
 
-.upi-section {
-  background: #fffafc;
-  border-radius: 16px;
-  padding: 25px;
-  margin: 40px auto;
-  text-align: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  max-width: 900px;
-}
+/* Tablets (3 items per row) */
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
-.upi-section h3 {
-  font-size: 1.4rem;
-  color: #d81b60;
-  margin-bottom: 10px;
-}
-
-.upi-section p {
-  color: #555;
-  margin-bottom: 20px;
-}
-
-/* Payment logos container */
-.upi-logos {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-/* Payment images */
-.upi-logos img {
-  max-width: 280px;
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-}
-
-/* ===============================
-   MOBILE OPTIMIZATION
-================================= */
-
-@media (max-width: 480px) {
   .product-card img {
     height: 180px;
+  }
+}
+
+/* Mobiles (2 items per row) */
+@media (max-width: 640px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .product-card {
+    padding: 14px;
+  }
+
+  .product-card img {
+    height: 160px;
   }
 
   .product-card h3 {
@@ -181,5 +139,6 @@ button:hover {
 
   button {
     font-size: 0.9rem;
+    padding: 10px;
   }
 }

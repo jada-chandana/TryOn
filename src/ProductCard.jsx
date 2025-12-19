@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaHeart, FaStar, FaShareAlt } from "react-icons/fa";
+import { FaHeart, FaRegHeart, FaStar, FaShareAlt } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { addItem } from "./redux/cartSlice.js";
@@ -33,7 +33,7 @@ function ProductCard({ product }) {
     }
   };
 
-  // ⭐ Dummy rating (API doesn't provide it yet)
+  // ⭐ Dummy rating
   const renderStars = (rating = 4) => {
     return [...Array(5)].map((_, i) => (
       <FaStar key={i} className={i < rating ? "star filled" : "star"} />
@@ -68,13 +68,15 @@ function ProductCard({ product }) {
         <img src={product.image} alt={product.name} />
 
         {/* ❤️ Like */}
-        <FaHeart
+        <div
           className={`heart-icon1 ${liked ? "liked" : ""}`}
           onClick={(e) => {
             e.stopPropagation();
             toggleLike();
           }}
-        />
+        >
+          {liked ? <FaHeart /> : <FaRegHeart />}
+        </div>
 
         {/* 🔗 Share */}
         <div
@@ -106,8 +108,8 @@ function ProductCard({ product }) {
       </p>
 
       <button onClick={handleAddToCart} className="add-to-cart">
-        Add to Cart
-      </button>
+        Buy Now
+      </button> 
     </div>
   );
 }

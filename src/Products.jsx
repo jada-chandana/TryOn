@@ -40,7 +40,7 @@ function Products() {
     return (
         <div className="necklaces-page">
             <h2>
-                Export Quality {category} — Direct From the Factory To YOU 💎
+                Export Quality {category} — Direct from factory to you ✨
             </h2>
 
             <div className="product-grid">
@@ -68,7 +68,7 @@ function Products() {
                 ) : (
                     <p>No products found for this category.</p>
                 )}
-            </div>
+            </div> 
 
 
         </div>
