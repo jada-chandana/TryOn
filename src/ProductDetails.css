@@ -173,7 +173,7 @@
   height: 38px;
   border-radius: 50%;
   border: 1px solid #ddd;
-  background: #fff;
+  background:blueviolet;
   cursor: pointer;
 }
 
@@ -338,60 +338,3 @@
 .pd-desc-content figure {
   margin: 0;
 }
-/* Description content */
-.pd-desc-content img {
-  max-width: 90%;
-  width: 90% !important;
-  height: auto !important;
-  display: block;
-  margin: 12px auto;
-  border-radius: 10px;
-}
-
-/* Optional: limit image height */
-.pd-desc-content img {
-  max-height: 320px;
-  object-fit: contain;
-}
-
-/* Description images */
-.pd-desc-content img {
-  cursor: zoom-in;
-  transition: transform 0.2s ease;
-}
-
-.pd-desc-content img:hover {
-  transform: scale(1.02);
-}
-
-/* Overlay */
-.desc-zoom-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-}
-
-/* Zoomed image */
-.desc-zoom-image {
-  max-width: 90%;
-  max-height: 90%;
-  border-radius: 12px;
-  cursor: zoom-out;
-  animation: zoomFade 0.2s ease-in-out;
-}
-
-@keyframes zoomFade {
-  from {
-    transform: scale(0.85);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-

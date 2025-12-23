@@ -11,7 +11,7 @@ export default function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [zoomImg, setZoomImg] = useState(null);
+
   const [product, setProduct] = useState(null);
   const [liked, setLiked] = useState(false);
   const [rating, setRating] = useState(0);
@@ -32,7 +32,7 @@ export default function ProductDetails() {
 
     if (selectedProduct && String(selectedProduct.id) === String(id)) {
       setProduct(selectedProduct);
-      setRating(selectedProduct.rating || 0);
+      setRating(selectedProduct.rating || 4);
 
       const imgs = selectedProduct.images?.length
         ? selectedProduct.images
@@ -46,11 +46,7 @@ export default function ProductDetails() {
   if (!product) return <p>Loading...</p>;
 
   const images = product.images?.length ? product.images : [product.img];
-   const handleDescImageClick = (e) => {
-  if (e.target.tagName === "IMG") {
-    setZoomImg(e.target.src);
-  }
-}
+
   // CART
   const handleAddToCart = () => {
     dispatch(
@@ -111,12 +107,6 @@ export default function ProductDetails() {
       y: e.clientY - translate.y,
     });
   };
-  const cleanDescription = (html) => {
-  if (!html) return "";
-  return html.replace(/<img[^>]*>(?!<\/img>)/g, (img) =>
-    img.includes("src=") ? img : ""
-  );
-};
 
   const convertOembedToIframe = (html) => {
     if (!html) return "";
@@ -267,12 +257,11 @@ export default function ProductDetails() {
 
               {product.description ? (
                 <div
-  className="pd-desc-content"
-  onClick={handleDescImageClick}
-  dangerouslySetInnerHTML={{
-    __html: convertOembedToIframe(cleanDescription(product.description)),
-  }}
-/>
+                  className="pd-desc-content"
+                  dangerouslySetInnerHTML={{
+                    __html: convertOembedToIframe(product.description),
+                  }}
+                />
               ) : (
                 <p>No description available.</p>
               )}
@@ -352,18 +341,6 @@ export default function ProductDetails() {
           />
         </div>
       )}
-
-      {zoomImg && (
-  <div className="desc-zoom-overlay" onClick={() => setZoomImg(null)}>
-    <img
-      src={zoomImg}
-      alt="Zoomed"
-      className="desc-zoom-image"
-      onClick={(e) => e.stopPropagation()}
-    />
-  </div>
-)}
-
     </div>
   );
 }

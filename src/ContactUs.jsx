@@ -23,7 +23,7 @@ import './ContactUs.css';
                         rel="noopener noreferrer"
                         className="company-name"
                     >
-                        Aspire Tekhub Solutions
+                        Aspire Enterprises
                     </a>
                 </p>
             </div>

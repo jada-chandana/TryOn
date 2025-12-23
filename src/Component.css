@@ -1,19 +1,28 @@
+/* ===============================
+   SLIDING TEXT / PREMIUM BANNER
+================================ */
+
 .premium-banner {
-  background-color: #0b0b0bb3;
-  /* soft beige background */
-  color: lab(98% 0.34 0.11);
-  /* elegant dark gray text */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 42px;
+  background-color: #454343;
+  color: #ffffff;
   font-family: "Poppins", "Helvetica Neue", Arial, sans-serif;
   font-size: 15px;
-  text-align: center;
   letter-spacing: 0.5px;
-  /* padding:1px; */
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: auto;
-  padding-right: auto;
-  /* border: 0.5px solid black; */
-  border-radius: 18px;
-  margin-top: 0px;
-  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  border-radius:10px;
+}
+
+.premium-banner p {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  transition: opacity 0.3s ease-in-out;
 }
