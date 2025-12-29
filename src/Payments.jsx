@@ -25,7 +25,7 @@ export default function Payments() {
     city: "",
   });
 const user = useSelector((state) => state.auth.user);
-console.log("AUTH USER 👉", user);
+
 useEffect(() => {
   // 🔴 If user is NOT logged in → show popup
   if (!user) {
@@ -317,7 +317,7 @@ useEffect(() => {
 
           )}
 
-          <button className="back-btn" onClick={() => setStep("summary")}>
+          <button className="back-btn1" onClick={() => setStep("summary")}>
             ⬅ Back
           </button>
 

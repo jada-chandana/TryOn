@@ -1,35 +1,45 @@
-import React from "react";
+
+import React, { useState } from "react";
 import "./Cartpage.css";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-
 import { incrementQty, decrementQty, removeItem } from "./redux/cartSlice.js";
+
+
 
 export default function CartPage() {
   const cartItems = useSelector((state) => state.cart.items);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const totalPrice = cartItems.reduce(
-    (sum, item) => sum + item.price * item.qty,
-    0
-  );
+  // ✅ State for selected items
+  const [selectedIds, setSelectedIds] = useState([]);
 
-const totalItems = cartItems.reduce(
-    (sum, item) => sum +  item.qty,
-    0
-  );
+  // ✅ Total price calculation only for selected items
+  const totalPrice = cartItems
+    .filter((item) => selectedIds.includes(item.id))
+    .reduce((sum, item) => sum + item.price * item.qty, 0);
 
-console.log(totalItems);
+  const handleCheckboxChange = (item) => {
+    if (selectedIds.includes(item.id)) {
+      setSelectedIds(selectedIds.filter((id) => id !== item.id));
+    } else {
+      setSelectedIds([...selectedIds, item.id]);
+    }
+  };
 
   const handleCheckout = () => {
-    if (cartItems.length === 0) {
-      alert("Your cart is empty!");
+    if (selectedIds.length === 0) {
+      alert("Please select at least one product to checkout!");
       return;
     }
+ 
+    const itemsToCheckout = cartItems.filter((item) =>
+      selectedIds.includes(item.id)
+    );
 
     navigate("/payments", {
-      state: { items: cartItems, total: totalPrice },
+      state: { items: itemsToCheckout, total: totalPrice },
     });
   };
 
@@ -51,24 +61,25 @@ console.log(totalItems);
         <>
           <div className="cart-items">
             {cartItems.map((item) => (
-              <div className="cart-item" key={item.id}>
+              <div className="cart-item" key={item.id} style={{ position: "relative" }}>
+                {/* ✅ Checkbox on top-right */}
+                <input
+                  type="checkbox"
+                  checked={selectedIds.includes(item.id)}
+                  onChange={() => handleCheckboxChange(item)}
+                />
+
                 <img src={item.img} alt={item.name} className="cart-img" />
 
-                <div className="item-details">
+                <div className="item-details" style={{ textAlign: "center" }}>
                   <h4>{item.name}</h4>
                   <p className="brand">{item.brand}</p>
                   <p>Price: ₹{item.price}</p>
 
                   <div className="quantity">
-                    <button onClick={() => dispatch(decrementQty(item.id))}>
-                      -
-                    </button>
-
+                    <button onClick={() => dispatch(decrementQty(item.id))}>-</button>
                     <span>{item.qty}</span>
-
-                    <button onClick={() => dispatch(incrementQty(item.id))}>
-                      +
-                    </button>
+                    <button onClick={() => dispatch(incrementQty(item.id))}>+</button>
                   </div>
 
                   <p>Subtotal: ₹{(item.price * item.qty).toFixed(2)}</p>
@@ -76,7 +87,10 @@ console.log(totalItems);
                   <div className="btn-group">
                     <button
                       className="remove-btn"
-                      onClick={() => dispatch(removeItem(item.id))}
+                      onClick={() => {
+                        dispatch(removeItem(item.id));
+                        setSelectedIds(selectedIds.filter((id) => id !== item.id));
+                      }}
                     >
                       Remove
                     </button>

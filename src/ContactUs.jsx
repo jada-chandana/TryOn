@@ -118,7 +118,7 @@ import './ContactUs.css';
                     <div class="contact-map-info">
 
                         <p class="contact-map-label">
-                            Current Location: <strong>Aspire Tekhub Solutions Pvt Ltd</strong>
+                            Current Location: <strong>Aspire Enterprises</strong>
                         </p>
 
                         <p class='cont-heading'>
@@ -128,7 +128,7 @@ import './ContactUs.css';
                         <p class='TGS'>Telangana, INDIA</p>
 
                         <p class='road'>
-                            VK Towers, Sardar Patel Road, Rasoolpura
+                             Sardar Patel Road, Rasoolpura
                             Secunderabad Telangana 500003
                         </p>
                         <div className="social-icons">

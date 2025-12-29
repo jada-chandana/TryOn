@@ -1,3 +1,6 @@
+
+/* Payments.css */
+
 /* =============================
    PAGE
 ============================= */
@@ -271,9 +274,6 @@ h2 {
     font-size: 15px;
   }
 
-  .pay-btn {
-    width: 40%;
-  }
 }
 
 /* =============================
@@ -284,24 +284,6 @@ h2 {
   .payment-page {
     width: 95%;
     padding: 15px;
-  }
-
-  .pay-btn {
-    background: #28a745;
-    color: #fff;
-    padding: 14px 28px;
-    font-size: 16px;
-    font-weight: 600;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    display: block;
-
-    border: 1px solid black;
-    margin-left: 110px;
-    margin-bottom: -45px;
-    width: 65%;
-
   }
 
 }
@@ -345,4 +327,160 @@ h2 {
   background: #ddd;
   padding: 10px;
   border-radius: 6px;
+}
+.btn-row {
+  display: flex;
+  justify-content: space-between; /* side by side */
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-row .btn {
+  flex: 1;                 /* equal width */
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.back-btn1 {
+  background: #6c757d;
+  color: #fff;
+   width: 40%;
+}
+.back-btn1:hover {
+  background: #5a6268;                 /* darker gray */
+}
+
+.pay-btn {
+  background:  #28a745;
+  color: #fff;
+  width: 40%;
+
+}
+
+/* 📱 Mobile responsive */
+.btn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+ 
+  margin-top: 20px;
+}
+
+.back-btn1,
+.pay-btn {
+  padding: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  gap: 16px;
+   border: 1px solid black;
+}
+
+/* 📱 Mobile responsive */
+.btn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+ 
+  margin-top: 20px;
+}
+
+.back-btn1,
+.pay-btn {
+  padding: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  gap: 16px;
+   border: 1px solid black;
+}
+
+
+
+@media (max-width: 768px) {
+  .btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;          /* visible gap */
+    width: 100%;
+  }
+
+  .back-btn1 {
+    flex: 0 0 calc(50% - 6px);
+    font-size: 12px;
+    border: 1px solid black;
+  }
+
+   .pay-btn {
+    background: #28a745;
+    color: #fff;
+    padding: 14px 28px;
+    font-size: 12px;
+   margin-left: 230px;
+    border-radius: 8px;
+    border: 1px solid black;
+    width: 55%;
+
+  }
+
+}
+@media (max-width: 480px) {
+  .btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;          /* visible gap */
+    width: 100%;
+  }
+
+  .back-btn1 {
+    flex: 0 0 calc(50% - 6px);
+    font-size: 12px;
+    border: 1px solid black;
+  }
+
+   .pay-btn {
+    background: #28a745;
+    color: #fff;
+    padding: 14px 28px;
+    font-size: 12px;
+   margin-left: 130px;
+    border-radius: 8px;
+    border: 1px solid black;
+    width: 55%;
+  }
+
+}
+@media (max-width: 360px) {
+  .btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;          /* visible gap */
+    width: 100%;
+  }
+
+  .back-btn1 {
+    flex: 0 0 calc(50% - 6px);
+    font-size: 12px;
+    border: 1px solid black;
+  }
+
+   .pay-btn {
+    background: #28a745;
+    color: #fff;
+    padding: 14px 28px;
+    font-size: 12px;
+   margin-left: 130px;
+    border-radius: 8px;
+    border: 1px solid black;
+    width: 55%;
+
+  }
+
 }

@@ -1,10 +1,10 @@
+
 /* 🌟 Base container */
 .cart-page {
-  padding: 0px; /* space for fixed header if any */
+  padding: 30px;
   background-color: #f9f9f9;
   min-height: 100vh;
   font-family: "Poppins", sans-serif;
-
 }
 
 /* 🛒 Heading */
@@ -31,16 +31,17 @@
 /* 🧩 Cart items layout */
 .cart-items {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 20px;
-  max-width: 900px;
+  max-width: 100%;
   margin: 0 auto;
+  justify-content: center;
 }
 
 /* 🛒 Each item */
 .cart-item {
-  display: flex;
-  align-items: flex-start;
+  position: relative;                    /* needed for checkbox */
+  flex: 0 0 calc(25% - 15px);             /* 4 per row */
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -55,16 +56,17 @@
 
 /* 🖼 Product image */
 .cart-img {
-  width: 120px;
-  height: 120px;
+  width: 200px;
+  height: 200px;
   border-radius: 8px;
   object-fit: cover;
-  margin-right: 20px;
+  margin: 0 auto 12px;
+  display: block;
 }
 
 /* 🧾 Product details */
 .item-details {
-  flex: 1;
+  text-align: center;
 }
 
 .item-details h4 {
@@ -79,7 +81,6 @@
   margin-bottom: 8px;
 }
 
-/* 💲 Price text */
 .item-details p {
   margin: 5px 0;
   color: #555;
@@ -88,6 +89,7 @@
 /* 🔢 Quantity selector */
 .quantity {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 10px;
   margin: 10px 0;
@@ -102,8 +104,7 @@
   border-radius: 50%;
   font-size: 18px;
   cursor: pointer;
-transition: background 0.3s ease;
- display: flex;
+  display: flex;
   justify-content: center;
   align-items: center;
 }
@@ -118,8 +119,7 @@ transition: background 0.3s ease;
   color: #333;
 }
 
-
-/* 💰 Cart summary (bottom total) */
+/* 💰 Cart summary */
 .cart-summary {
   max-width: 900px;
   margin: 40px auto 0;
@@ -138,8 +138,8 @@ transition: background 0.3s ease;
 
 /* 🧾 Checkout button */
 .checkout-btn {
-  background: #28a745;
-  color: white;
+  background: #d4a017;
+  color: black;
   border: none;
   padding: 12px 20px;
   border-radius: 8px;
@@ -153,101 +153,156 @@ transition: background 0.3s ease;
   transform: scale(1.05);
 }
 
-
+/* 🔘 Button group */
 .btn-group {
   display: flex;
-  gap: 12px;          /* ⭐ space between buttons */
-  margin-top: 10px;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  width: 100%;
 }
 
-/* Remove Button */
+/* ❌ Remove Button */
 .remove-btn {
   background: #ff4d4d;
   color: white;
   border: none;
-  padding: 10px 20;
-  font-size: 14px;
+  padding: 10px 20px;
+  font-size: 12px;
   font-weight: 600;
   border-radius: 6px;
   cursor: pointer;
-  transition: 0.3s ease;
- 
-   margin-left: 35px;
+  width: 150px;
 }
 
 .remove-btn:hover {
   background: #d93636;
 }
 
-/* Payment Button */
+/* 💳 Payment Button */
 .payment-btn {
   background: #d4a017;
   color: white;
   border: none;
   padding: 10px 20px;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   border-radius: 6px;
   cursor: pointer;
-  transition: 0.3s ease;
-  
-  
 }
 
-/* Hover */
 .payment-btn:hover {
   background: #b88a12;
   transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(212, 160, 23, 0.4);
 }
 
-/* Active */
 .payment-btn:active {
   transform: scale(0.96);
 }
 
-/* 📱 Mobile Responsive (phones & small screens) */
-@media (max-width: 480px) {
-  .payment-btn {
-    width: 90%;         /* Full width button */
-    font-size: 14px;
-    padding: 12px 0;
-    border-radius: 8px;
-    text-align: center;
-  }
-}
-
-/* 📲 Tablet */
-@media (max-width: 768px) {
-  .payment-btn {
-    width: 60%;
-    font-size: 15px;
-    padding: 12px 0;
-  }
-}
-
-
-/* 📱 Responsive layout */
+/* ========================= */
+/* 📲 TABLET (≤768px)        */
+/* ========================= */
 @media (max-width: 768px) {
   .cart-item {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    flex: 0 0 calc(50% - 10px); /* 2 per row */
   }
 
   .cart-img {
-    margin: 0 0 10px 0;
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* ========================= */
+/* 📱 MOBILE (≤480px)        */
+/* ========================= */
+@media (max-width: 480px) {
+  .cart-item {
+    flex: 0 0 100%;            /* 1 per row */
   }
 
-  .item-details {
-    width: 100%;
+  .cart-img {
+    width: 200px;
+    height: 200px;
   }
 
-  .quantity {
-    justify-content: center;
+  .btn-group {
+    flex-direction: row;
+    gap: 10px;
   }
 
-  .cart-summary {
-    margin-top: 30px;
+  .remove-btn,
+  .payment-btn {
+    flex: 1;
+    width: auto;
+    padding: 12px 0;
+    font-size: 14px;
   }
+}
+
+
+/* ✅ Checkbox: completely removed from layout */
+.cart-item input[type="checkbox"] {
+  position: absolute;      /* removes from normal flow */
+  top: 20px;
+  right: 40px;
+  margin: 0;               /* ❗ important */
+  padding: 0;
+  width: auto;
+  height: auto;
+  transform: scale(1.3);
+  cursor: pointer;
+  z-index: 10;
+  accent-color: blue;
+  display: block;         
+}
+
+
+@media (max-width: 768px) {
+  .cart-item input[type="checkbox"] {
+    top: 10px;
+    right: 10px;
+    transform: scale(1.25);
+  }
+}
+
+@media (max-width: 480px) {
+  .cart-item input[type="checkbox"] {
+    top: 20px;
+    right: 80px;
+    transform: scale(1.2);
+  }
+}
+
+
+@media (max-width: 360px) {
+  .cart-item input[type="checkbox"] {
+    top: 20px;
+    right: 40px;
+    transform: scale(1.2);
+  }
+}
+@media (max-width: 360px) {
+ 
+  .remove-btn {
+  background: #ff4d4d;
+  font-size: 12px;
+  font-weight: 600;
+  width: 40%;
+}
+
+.remove-btn:hover {
+  background: #d93636;
+}
+
+/* 💳 Payment Button */
+.payment-btn {
+  background: #d4a017;
+  font-size: 12px;
+  width: 55%;
+  
+}
 }

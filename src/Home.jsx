@@ -2,12 +2,18 @@ import React, { useState, useEffect } from 'react';
 import VideoReels from './VideoReels';
 import './Home.css';
 import WhatsappButton from './WhatsappButton';
-
+import PriceCategories from './PriceCategories';
+import GenderCollections from './GenderCollections';
+const BASE_URL = import.meta.env.VITE_BASE_URL;
 export const Home = () => {
   const [desktopImages, setDesktopImages] = useState([]);
   const [mobileImages, setMobileImages] = useState([]);
   const [current, setCurrent] = useState(0);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+
+
+  console.log(import.meta.env.VITE_BASE_URL);
+
 
   // 🔹 Detect window resize
   useEffect(() => {
@@ -20,7 +26,7 @@ export const Home = () => {
 
   // 🔹 Fetch banners from API
   useEffect(() => {
-    fetch('https://jewellery.aspireths.com/api/banner/all')
+    fetch(`${BASE_URL}/api/banner/all`)
       .then(res => res.json())
       .then(data => {
         const websiteBanners = data
@@ -68,7 +74,7 @@ export const Home = () => {
         )}
       </div>
 
-      <div className="marquee-container">
+      {/* <div className="marquee-container">
         <marquee
           behavior="scroll"
           direction="left"
@@ -77,15 +83,15 @@ export const Home = () => {
         >
           Limited Stock Available ––– Order Now! &nbsp; ✨ Flat 80% Discount ✨
         </marquee>
-      </div>
+      </div> */}
 
-      <div>
+      {/* <div>
         <p className="text">✨ Factory Price Only ✨</p>
-      </div>
+      </div> */}
 
       {/* Video Reels section */}
-      <VideoReels />
-
+      <GenderCollections />
+      <PriceCategories />
       <WhatsappButton />
     </>
   );

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { Routes, Route } from "react-router-dom";
 import { fetchProfile } from "./redux/authSlice";
-
+import ScrollToTop from "./ScrollToTop";
 import Login from "./Login";
 import ProductCard from "./ProductCard";
 import About from "./About";
@@ -35,7 +35,9 @@ function App() {
 
   return (
     <div className="app-layout">
+      {/* <ScrollToTop /> */}
       <Navbar />
+        <ScrollToTop />
 
       <div className="content">
         <Routes>

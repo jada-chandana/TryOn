@@ -1,4 +1,121 @@
-/* ===== Base Navbar ===== */
+/* ===============================
+   PROFILE (USER AVATAR)
+================================ */
+
+.profile-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.profile-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ===============================
+   PROFILE DROPDOWN
+================================ */
+
+.profile-dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+
+  background: #ffffff;
+  min-width: 180px;
+
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+
+  padding: 10px 0;
+  z-index: 1001;
+
+  animation: dropdownFade 0.18s ease-out;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-name {
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 6px;
+}
+
+/* Links inside dropdown */
+.profile-dropdown a {
+  display: block;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #333;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.profile-dropdown a:hover {
+  background: #f5f5f5;
+}
+
+/* Logout button */
+.profile-dropdown button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  color: #d32f2f;
+  transition: background 0.2s ease;
+}
+
+.profile-dropdown button:hover {
+  background: #fdecea;
+}
+
+/* ===============================
+   MOBILE PROFILE DROPDOWN
+================================ */
+
+@media (max-width: 768px) {
+  .profile-dropdown {
+    right: -8px;
+    top: 46px;
+    min-width: 160px;
+  }
+
+  .profile-img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ===============================
+   BASE NAVBAR
+================================ */
+
 .navbar {
   position: fixed;
   top: 42px; /* BELOW SLIDING TEXT */
@@ -9,19 +126,27 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-/* ===== Container ===== */
+/* ===============================
+   CONTAINER
+================================ */
+
 .nav-container {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 1.5rem;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   height: 80px;
   gap: 12px;
 }
 
-/* ===== Logo ===== */
+/* ===============================
+   LOGO
+================================ */
+
 .logo img {
   width: 168px;
   height: auto;
@@ -34,14 +159,16 @@
   transform: scale(1.05);
 }
 
-/* ===== Nav Links ===== */
+/* ===============================
+   NAV LINKS
+================================ */
+
 .nav-links {
   display: flex;
   gap: 16px;
   align-items: center;
 }
 
-/* Use NavLink styling target if needed */
 .nav-links a {
   text-decoration: none;
   color: #333;
@@ -61,7 +188,10 @@ nav a.active {
   font-weight: 700;
 }
 
-/* ===== Search Bar ===== */
+/* ===============================
+   SEARCH BAR
+================================ */
+
 .search-bar {
   display: flex;
   align-items: center;
@@ -70,6 +200,7 @@ nav a.active {
   padding: 6px 12px;
   width: 220px;
   height: 38px;
+
   background-color: #fafafa;
   transition: all 0.18s ease;
 }
@@ -90,7 +221,10 @@ nav a.active {
   margin-left: 8px;
 }
 
-/* ===== Icons ===== */
+/* ===============================
+   ICONS
+================================ */
+
 .icon-group {
   display: flex;
   align-items: center;
@@ -101,92 +235,56 @@ nav a.active {
   color: #333;
   font-size: 1.4rem;
   transition: all 0.18s ease;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   text-decoration: none;
   position: relative;
 }
 
-/* Cart icon wrapper to position badge relative to it */
+/* Cart icon wrapper */
 .cart-icon {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
-/* ===== Hamburger ===== */
+/* Cart badge */
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+
+  background: #e63946;
+  color: #fff;
+
+  padding: 0 6px;
+  height: 16px;
+  line-height: 16px;
+
+  font-size: 12px;
+  border-radius: 999px;
+  z-index: 999;
+}
+
+/* ===============================
+   HAMBURGER
+================================ */
+
 .hamburger {
   display: none;
   background: transparent;
   border: none;
   cursor: pointer;
+
   color: #333;
   font-size: 1.5rem;
 }
 
+/* ===============================
+   TABLETS
+================================ */
 
-/* Small badge positioned at top-right of .cart-icon */
-
-.cart-count {
-  position: absolute;
-  top: -6px;
-  right: -8px;
-  background: #e63946;
-  color: #fff;
-  padding: 0 6px;
-  height: 16px;
-  line-height: 16px;
-  font-size: 12px;
-  border-radius: 999px;
-  z-index: 999;
-
-}
-
-
-
-@media (max-width: 768px) {
-  .cart-icon {
-    position: relative;
-    /* required */
-    font-size: 20px;
-    /* increase icon size if needed */
-  }
-
-  .cart-count {
-    top: -6px;
-    /* adjust to visible */
-    right: -8px;
-    padding: 0 5px;
-    height: 15px;
-    line-height: 15px;
-    font-size: 11px;
-  }
-}
-
-/* Very small screens */
-@media (max-width: 480px) {
-  .cart-count {
-  position: absolute;
-  top: -6px;
-  right: -8px;
-  background: #e63946;
-  color: #fff;
-  padding: 0 6px;
-  height: 16px;
-  line-height: 16px;
-  font-size: 12px;
-  border-radius: 999px;
-  z-index: 999;
-
-}
-}
-
-
-
-
-/* ===== Tablets (<= 1024px) ===== */
 @media (max-width: 1024px) {
   .nav-container {
     padding: 0 1rem;
@@ -205,11 +303,12 @@ nav a.active {
   }
 }
 
-/* ===== Mobile (<= 768px) ===== */
+/* ===============================
+   MOBILE
+================================ */
+
 @media (max-width: 768px) {
   .nav-container {
-    flex-wrap: nowrap;
-    justify-content: space-between;
     padding: 0 0.875rem;
     height: 64px;
     gap: 8px;
@@ -217,28 +316,26 @@ nav a.active {
 
   .hamburger {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
     margin-left: 25px;
   }
 
-  /* Hide horizontal nav links; show as full-screen dropdown when active */
   .nav-links {
     display: none;
-    /* hidden by default */
     position: absolute;
     top: 64px;
     left: 0;
+
     width: 100%;
     flex-direction: column;
-    background: #fff;
+
+    background: #ffffff;
     border-top: 1px solid #eee;
+
     padding: 12px 0;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
     z-index: 90;
   }
 
-  /* When .nav-links has .active class (from JS), show it */
   .nav-links.active {
     display: flex;
   }
@@ -251,7 +348,6 @@ nav a.active {
     border-radius: 0;
   }
 
-  /* Compact search: show only icon */
   .search-bar {
     width: auto;
     padding: 0;
@@ -269,7 +365,6 @@ nav a.active {
     margin: 0;
   }
 
-  /* Icon group behavior on mobile */
   .icon-group {
     gap: 10px;
   }
@@ -279,7 +374,10 @@ nav a.active {
   }
 }
 
-/* ===== Small Mobile (<= 480px) ===== */
+/* ===============================
+   SMALL MOBILE
+================================ */
+
 @media (max-width: 480px) {
   .nav-container {
     padding: 0 0.6rem;
@@ -299,51 +397,44 @@ nav a.active {
     font-size: 14px;
     padding: 10px 12px;
   }
-
-
 }
 
 
-.profile-icon {
-  display: flex;
-  align-items: center;
-}
 
-.profile-img {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #d4af37;
-}
-.profile-wrapper {
-  position: relative;
-}
+@media (max-width: 768px) {
 
-.profile-dropdown {
-  position: absolute;
-  top: 45px;
-  right: 0;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-  width: 160px;
-  padding: 10px;
-  z-index: 1000;
-}
+  .nav-container {
+    position: relative;
+  }
 
-.profile-dropdown a,
-.profile-dropdown button {
-  display: block;
-  width: 100%;
-  padding: 8px;
-  text-align: left;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
+  /*  Menu */
+  .hamburger {
+    display: inline-flex;
+    order: 1;
+    margin-left: 0;
+  }
 
-.profile-dropdown button {
-  color: red;
-}
+  /* Logo - true center */
+  .logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    order: 2;
+  }
 
+  .logo img {
+    width: 120px;
+    margin-left: 0;
+  }
+
+  /*  Search */
+  .search-bar {
+    order: 3;
+  }
+
+  /* Profile, Cart, Notifications */
+  .icon-group {
+    order: 4;
+    gap: 10px;
+  }
+}

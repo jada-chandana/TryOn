@@ -1,0 +1,128 @@
+/* =========================
+   Gender Section Layout
+========================= */
+
+.gender-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 80px;
+  padding: 32px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-top: -40px;
+}
+
+/* =========================
+   Card
+========================= */
+
+.gender-card {
+  background: rgb(241, 218, 177);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px;
+  overflow: hidden;
+  min-height: 220px;
+}
+
+/* =========================
+   Text
+========================= */
+
+.gender-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gender-text h2 {
+  font-size: 30px;
+  font-family:monospace;
+  margin: 0;
+}
+
+.gender-text button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  width: fit-content;
+  transition: background 0.3s ease;
+}
+
+.gender-text button:hover {
+  background: #222;
+}
+
+/* =========================
+   Image (ONLY image grows)
+============================ */
+
+.gender-img {
+  width: 400px;
+  max-width: 45%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.gender-card:hover .gender-img {
+  transform: scale(1.08);
+}
+
+/* =========================
+   📱 Tablet & Mobile
+========================= */
+
+@media (max-width: 768px) {
+  .gender-section {
+    grid-template-columns: 1fr;
+    padding: 24px 16px;
+  }
+
+  .gender-card {
+    padding: 22px;
+  }
+
+  .gender-text h2 {
+    font-size: 26px;
+  }
+
+  .gender-img {
+    width: 140px;
+  }
+}
+
+/* =========================
+   📱 Small Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .gender-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .gender-text {
+    align-items: center;
+  }
+
+  .gender-img {
+    width: 130px;
+  }
+}
+
+/* =========================
+   💻 Large Screens
+========================= */
+
+@media (min-width: 1200px) {
+  .gender-img {
+    width: 170px;
+  }
+}
