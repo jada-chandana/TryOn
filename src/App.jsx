@@ -67,6 +67,7 @@ function App() {
           <Route path="/Faqs" element={<FAQsPage />} />
 
           <Route path="/Invalid" element={<InvalidOrder />} />
+          <Route path="/collections/:priceLimit" element={<HomeItems />} />
 
           {/* Home */}
           <Route

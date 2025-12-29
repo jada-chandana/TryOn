@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import Boyscategory from '../src/images/Boyscategory.jpeg';
-import Girlcategory from '../src/images/Girlcategory.jpg';
+import Girlcategory from '../src/images/Girlcategory.webp';
 import "./GenderCollections.css";
 
 const GenderCollections = () => {
@@ -18,7 +18,7 @@ const GenderCollections = () => {
           </button>
         </div>
         <img
-        src={Boyscategory}
+        src={Girlcategory}
           alt="For Her"
           className="gender-img"
         />
@@ -33,7 +33,7 @@ const GenderCollections = () => {
           </button>
         </div>
         <img
-          src= {Girlcategory}
+          src= {Boyscategory}
           alt="For Him"
           className="gender-img"
         />

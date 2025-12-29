@@ -5,6 +5,7 @@ import io from "socket.io-client";
 import { FaHeart, FaRegHeart, FaShareAlt } from "react-icons/fa";
 import { useDispatch } from "react-redux";
 import { addItem } from "./redux/cartSlice";
+import VideoReels from "./VideoReels";
 import "./HomeItems.css";
 
 const BASE = import.meta.env.VITE_BASE_URL;
@@ -286,7 +287,7 @@ const Addcart = () => {
           </li>
         ))}
       </ul>
-
+      <VideoReels />
       
       {/* Popup */}
       {showPopup && (
