@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import Boyscategory from '../src/images/Boyscategory.jpeg';
-import Girlcategory from '../src/images/Girlcategory.webp';
+import Boyscategory from '../src/images/Boyscategory.png';
+import Girlcategory from '../src/images/Girlcategory.png';
 import "./GenderCollections.css";
 
 const GenderCollections = () => {
