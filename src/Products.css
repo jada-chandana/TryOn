@@ -3,7 +3,7 @@
 ================================= */
 
 .necklaces-page {
-  width: 100%;
+  width: fit-content;
   min-height: 100vh;
   background-color:#f8f7f4;
 }
