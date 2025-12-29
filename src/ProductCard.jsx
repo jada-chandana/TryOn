@@ -11,14 +11,14 @@ function ProductCard({ product }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  // ❤️ Toggle Like
+  //  Toggle Like
   const toggleLike = () => {
     setLiked(!liked);
     setShowPopup(true);
     setTimeout(() => setShowPopup(false), 1500);
   };
 
-  // 🔗 Share Product
+  //  Share Product
   const handleShare = () => {
     const url = `${window.location.origin}/product/${product.id}`;
     if (navigator.share) {
@@ -33,14 +33,14 @@ function ProductCard({ product }) {
     }
   };
 
-  // ⭐ Dummy rating
+  //  Dummy rating
   const renderStars = (rating = 4) => {
     return [...Array(5)].map((_, i) => (
       <FaStar key={i} className={i < rating ? "star filled" : "star"} />
     ));
   };
 
-  // 🛒 Add to Cart
+  //  Add to Cart
   const handleAddToCart = () => {
     dispatch(
       addItem({
@@ -53,7 +53,7 @@ function ProductCard({ product }) {
       })
     );
 
-    alert(`${product.name} added to cart 🛒`);
+    alert(`${product.name} added to cart `);
   };
 
   // 👀 View Product
@@ -78,7 +78,7 @@ function ProductCard({ product }) {
           {liked ? <FaHeart /> : <FaRegHeart />}
         </div>
 
-        {/* 🔗 Share */}
+        {/* Share */}
         <div
           className="share-btn1"
           onClick={(e) => {
@@ -99,17 +99,23 @@ function ProductCard({ product }) {
       <h3 onClick={viewProduct}>{product.name}</h3>
       <p className="brand">{product.brand}</p>
 
-      {/* ⭐ Rating */}
+      {/*  Rating */}
       <div className="rating-section">{renderStars()}</div>
 
-      {/* 💰 Price */}
+      {/*  Price */}
       <p className="price">
         <span className="discount">₹{product.price}</span>
       </p>
-
-      <button onClick={handleAddToCart} className="add-to-cart">
-        Buy Now
+      
+      <div className="uniquer-sell">
+      <button onClick={handleAddToCart} className="cart-part">
+        Add to Cart
       </button> 
+      <button className="buyer-now">
+        Buy Now
+      </button>
+      </div>
+
     </div>
   );
 }

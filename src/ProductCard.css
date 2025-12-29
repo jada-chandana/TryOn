@@ -6,10 +6,11 @@ body {
 .product-card {
   background: #fff;
   border-radius: 15px;
-  padding: 1px;
+  padding: 16px;
   text-align: center;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   transition: 0.3s ease;
+  
 }
 
 .product-card:hover {
@@ -45,20 +46,6 @@ body {
   font-weight: 500;
   margin-left: 5px;
 }
-
-.add-btn {
-  background-color: #ff4081;
-  color: white;
-  padding: 8px 14px;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.add-btn:hover {
-  background-color: green;
-}
-
 
 .rating-section {
   display: flex;
@@ -167,48 +154,46 @@ body {
   transform: scale(1.2);
   
 }
-
-/* ===== BUY NOW BUTTON ===== */
-.add-to-cart {
-  width: 60%;
-  max-width: 200px;
-  margin: 10px auto;
-  padding: 10px 12px;
-  background: linear-gradient(135deg, #d62828, #b11212);
-  color: #fff;
-  font: size 12px;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  border-radius: 12px;
-  cursor: pointer;
+  /* Add-to- cart buttons */ 
+  
+.uniquer-sell {
   display: flex;
+  justify-content: space-between; /* left & right */
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: all 0.3s ease;
+  gap: 12px;
+  width: 100%;
+  margin-top: 15px;
+}
+.uniquer-sell button {
+  flex: 1;                     /* both take equal width */
+  min-width: 0;                /* prevents wrapping issues */
+  padding: 12 px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;         /* 🚫 no multi-line */
+  overflow: hidden;
+  text-overflow: ellipsis;     /* long text → ... */
+}
+.cart-part {
+  background-color: #fff;
+  color: #000;
+  border: 1.5px solid #000;
+}
+.buyer-now {
+  background-color:yellow;
+  color: black;
+  border: none;
 }
 
-
-/* ===== TABLET ===== */
-@media (max-width: 768px) {
-  .buy-now-btn {
-    max-width: 100%;
-    padding: 13px 16px;
-    border-radius: 10px;
-  }
-}
-
-/* ===== MOBILE ===== */
 @media (max-width: 480px) {
-  .buy-now-btn {
-    padding: 12px 14px;
-    font-size: 0.95rem;
-    border-radius: 8px;
+  .uniquer-sell button {
+    font-size: 13px;
+    padding: 10px 6px;
   }
 }
 
-      
 
 @media (max-width: 600px) {
 
