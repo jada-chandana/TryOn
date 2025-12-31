@@ -26,18 +26,7 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* Buy Now */
-.buy-now-btn {
-  width: 80%;   
-  border: none;
-  padding: 0.55rem 1rem;
-  font-weight: 520;
-  font-size: 15px;
-  border-radius: 12px;
-  margin: 8px 0 12px;
-  cursor: pointer;
-  transition: 0.25s ease;
-}
+
 
 /* Heart Icon */
 .heart {
@@ -260,7 +249,7 @@
   @media (max-width: 600px) {
   .heart {
     margin-left: auto;
-    width: 35px;              /* 👈 bigger touch area */
+    width: 35px;              
     height: 44px;
     display: flex;
     align-items: center;
@@ -336,41 +325,40 @@
   margin-top: 7px;
   width: 100%;
 }
-
-/* COMMON button styles (KEY FIX) */
+/* COMMON button styles */
 .add-to-cart-btn,
 .buy-now-btn {
-  flex: 1;
-  min-width: auto;
-  height: 48px;
-  /* SAME HEIGHT */
-  padding: 0;
-  /* REMOVE unequal padding */
   display: flex;
-  /* CENTER TEXT */
   align-items: center;
   justify-content: center;
-  font-weight: 550;
+  height: 48px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 520;
   cursor: pointer;
-  border-radius: 6px;
+  border: 1px solid #000;
   box-sizing: border-box;
-  /* 🔥 MOST IMPORTANT */
+  transition: 0.25s ease;
 }
 
-/* Add to Cart - Left */
+/* Add to Cart */
 .add-to-cart-btn {
+  flex: 1;
   background-color: #fff;
   color: #000;
-  border: 1px solid #000;
+  border-radius: 6px;
   margin-top: 8px;
 }
 
-/* Buy Now - Right */
+/* Buy Now */
 .buy-now-btn {
-  background-color:yellow;
+  flex: 1;
+  width: 80%;
+  background-color: yellow;
   color: black;
-  border: 1px solid #000;
-  /* SAME BORDER WIDTH */
+  border-radius: 12px;
+  margin: 8px 0 12px;
+  padding: 0.55rem 1rem;
 }
 
 /* Hover effects */
@@ -381,6 +369,3 @@
 .buy-now-btn:hover {
   background-color: #970c10;
 }
-
-
-/* new css */
