@@ -178,25 +178,22 @@ const Addcart = () => {
     }
   };
 
-  /* =========================
+ /* =========================
      🛒 ADD TO CART
   ========================== */
-  const addToCartRedux = (item) => {
+ const handleAddToCart = (item) => {
     dispatch(
       addItem({
         id: item.id,
         name: item.name,
-        price: item.price,
+        brand: item.brand,
         img: item.image,
+        price:item.price,
         qty: 1,
       })
     );
 
-    setPopupMessage(`✔ ${item.name} added to cart 🛒`);
-    setShowPopup(true);
-
-    clearTimeout(popupTimerRef.current);
-    popupTimerRef.current = setTimeout(() => setShowPopup(false), 1500);
+    alert(`${item.name} added to cart` );
   };
 
   return (
@@ -233,18 +230,6 @@ const Addcart = () => {
                   alt="hover"
                   className="hover-img"
                 />
-
-                <div className="hover-overlay">
-                  <button
-                    className="add hover-add"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      addToCartRedux(item);
-                    }}
-                  >
-                    Add to Cart
-                  </button>
-                </div>
               </div>
             </Link>
 
@@ -252,36 +237,49 @@ const Addcart = () => {
             <div className="info-section">
               <h4 className="product-name">{item.name}</h4>
 
-              <button
-                className="buy-now-btn"
-                onClick={() => {
-                  localStorage.setItem(
-                    "selectedProduct",
-                    JSON.stringify(item)
-                  );
-
-                  Navigate("/Payments", {
-                    state: {
-                      items: [
-                        {
-                          id: item.id,
-                          name: item.name,
-                          img: item.image,
-                          price: item.price,
-                          qty: 1,
-                        },
-                      ],
-                      total: item.price,
-                    },
-                  });
-                }}
-              >
-                Buy Now
-              </button>
 
               <div className="price-section">
-                <span className="actual-price">₹{item.actualPrice}</span>
-                <span className="discount-price">₹{item.price}</span>
+                <span className="actual-price">₹ {item.actualPrice}</span>
+                <span className="discount-price">₹ {item.price}</span>
+              </div>
+              
+              {/* ACTION BUTTONS */}
+              <div className="action-buttons">
+                {/* ADD TO CART */}
+                <button
+                  className="add-to-cart-btn"
+                  onClick={() => handleAddToCart(item)}
+                >
+                  Add to Cart
+                </button>
+
+                {/* BUY NOW */}
+                <button
+                  className="buy-now-btn"
+                  onClick={() => {
+                    localStorage.setItem(
+                      "selectedProduct",
+                      JSON.stringify(item)
+                    );
+
+                    Navigate("/Payments", {
+                      state: {
+                        items: [
+                          {
+                            id: item.id,
+                            name: item.name,
+                            img: item.image,
+                            price: item.price,
+                            qty: 1,
+                          },
+                        ],
+                        total: item.price,
+                      },
+                    });
+                  }}
+                >
+                  Buy Now
+                </button>
               </div>
             </div>
           </li>
