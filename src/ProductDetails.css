@@ -1,3 +1,5 @@
+
+
 /* =========================
    PAGE BASE
 ========================= */
@@ -17,10 +19,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-
   background: #0d1bff;
   color: #fff;
-
   font-size: 14px;        /* 👈 smaller text */
   padding: 6px 12px;     /* 👈 compact size */
   border-radius: 6px;
@@ -33,6 +33,7 @@
 
 .pd-back:hover {
   opacity: 0.9;
+  background: #0d1bff;;
 }
 
 
@@ -80,7 +81,7 @@
   color: #fff;
   border: none;
   border-radius: 50%;
-  font-size: 16px;
+  font-size: 18px;
   padding: 0;
   cursor: pointer;
   display: flex;
@@ -116,6 +117,7 @@
   border-radius: 8px;
   cursor: pointer;
   border: 2px solid transparent;
+  
 }
 
 .pd-thumb.active {
@@ -169,16 +171,24 @@
 
 .pd-like,
 .pd-share {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid #ddd;
-  background:blueviolet;
+  width: 40px;
+  height: 40px;
+  background:none;
+  cursor: pointer;
+  color: red;
+   font-size: 26px;
+
+}
+.pd-like:hover,
+.pd-share:hover {
+   background:none;
   cursor: pointer;
 }
 
+
 .pd-like.liked {
   color: red;
+  position: relative;
 }
 
 /* RATING */
@@ -187,6 +197,7 @@
   align-items: center;
   gap: 6px;
   margin: 14px 0;
+  margin-top: 10px;
 }
 
 .pd-star {
@@ -201,19 +212,20 @@
 .pd-reviews {
   margin-left: 8px;
   color: #666;
+  margin-top: 20px;
 }
 
 /* DESCRIPTION */
 .pd-desc {
-  margin-top: 20px;
+  margin-top: 0px;
 }
 
 .pd-desc h3 {
-  margin-bottom: 6px;
+  margin-top: 40px;
 }
 
 .pd-desc-content p {
-  margin-bottom: 8px;
+  margin-top: 40px;
   line-height: 1.6;
 }
 
@@ -234,6 +246,11 @@
   font-size: 16px;
   cursor: pointer;
 }
+.pd-addcart:hover {
+  flex: 1;
+  background: #ffa000;
+ 
+}
 
 .pd-buy {
   flex: 1;
@@ -245,6 +262,12 @@
   font-size: 16px;
   cursor: pointer;
 }
+.pd-buy:hover {
+  flex: 1;
+  background: #2ea043;
+ 
+}
+
 
 /* =========================
    ZOOM OVERLAY
@@ -257,6 +280,7 @@
   justify-content: center;
   align-items: center;
   z-index: 999;
+  margin-top: 90px;
 }
 
 .zoom-image-view {
@@ -268,7 +292,7 @@
 /* ZOOM CONTROLS */
 .zoom-controls {
   position: absolute;
-  bottom: 30px;
+  
   display: flex;
   gap: 10px;
 }
@@ -278,6 +302,7 @@
   border-radius: 6px;
   border: none;
   cursor: pointer;
+
 }
 
 /* ZOOM ARROWS */
@@ -324,6 +349,7 @@
     width: 52px;
     height: 52px;
   }
+  
 }
 
 
@@ -338,3 +364,62 @@
 .pd-desc-content figure {
   margin: 0;
 }
+/* RIGHT ZOOM PANEL */
+/* HOVER ZOOM PREVIEW PANEL */
+.pd-zoom-preview {
+  left: 120%;         /* position next to main image */
+  top: 0;
+  width: 1000px;
+  height: 800px;
+
+
+}
+
+.pd-zoom-preview-img {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+}
+
+/* ❌ CLOSE BUTTON */
+.zoom-close {
+  position: absolute;
+  top: 40px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 22px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10000;
+}
+.zoom-close:hover {
+  background: rgba(0,0,0,0.85);
+}
+
+.pd-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+
+.pd-zoom-preview {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+

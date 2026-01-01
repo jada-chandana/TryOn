@@ -1,30 +1,60 @@
+
 /* =========================
    Gender Section Layout
 ========================= */
 
+.gifting-content {
+  text-align: center;
+  padding: 10px;
+  margin-top: -20px;
+  background: #D9C199;
+}
+
+.gifting-content h1 {
+  font-size: 36px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 12px;
+  letter-spacing: 0.8px;
+}
+
+.gifting-content p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #666;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+
 .gender-section {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 80px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
   padding: 32px 20px;
   max-width: 1200px;
   margin: 0 auto;
   margin-top: -40px;
 }
 
+
 /* =========================
    Card
 ========================= */
 
+
+
 .gender-card {
-  background: rgb(241, 218, 177);
   border-radius: 22px;
   display: flex;
+  flex-direction: column;          /* 🔥 stack items vertically */
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding: 28px;
   overflow: hidden;
   min-height: 220px;
+  text-align: center;
+  gap: 16px;
 }
 
 /* =========================
@@ -34,44 +64,43 @@
 .gender-text {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  align-items: center;
+  gap: 10px;
 }
 
 .gender-text h2 {
-  font-size: 30px;
+  font-size: 20px;
   font-family:monospace;
-  margin: 0;
+  margin-top: -15px;
 }
 
 .gender-text button {
-  background: #000;
-  color: #fff;
-  border: none;
-  padding: 10px 18px;
+  background: none;
+  color: black;
+  border: 1px solid #000;
+  padding: 8px 18px;
   border-radius: 25px;
   cursor: pointer;
-  width: fit-content;
-  transition: background 0.3s ease;
 }
 
 .gender-text button:hover {
-  background: #222;
+  background: none;
+
 }
 
 /* =========================
    Image (ONLY image grows)
 ============================ */
 
-.gender-img {
-  width: 400px;
-  max-width: 45%;
-  height: auto;
-  object-fit: contain;
-  transition: transform 0.3s ease;
-}
+ .gender-img {
+    width: 280px;
+    margin-top: 10px;
+    height: 200px;
+   
+  }
 
-.gender-card:hover .gender-img {
-  transform: scale(1.08);
+.gender-img:hover {
+  transform: translateY(6px) scale(1.05);  
 }
 
 /* =========================
@@ -96,16 +125,17 @@
     width: 140px;
   }
 }
-
 /* =========================
    📱 Small Mobile
 ========================= */
 
-@media (max-width: 480px) {
+@media (max-width: 360px) {
   .gender-card {
     flex-direction: column;
     text-align: center;
     gap: 16px;
+        grid-template-columns: repeat(2, 1fr); /* side by side */
+
   }
 
   .gender-text {
@@ -113,7 +143,9 @@
   }
 
   .gender-img {
-    width: 130px;
+    width: 280px;
+    margin-top: 10px;
+    height: 430px;
   }
 }
 

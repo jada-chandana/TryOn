@@ -4,6 +4,7 @@ import './Home.css';
 import WhatsappButton from './WhatsappButton';
 import PriceCategories from './PriceCategories';
 import GenderCollections from './GenderCollections';
+import Categories from './Categories';
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 export const Home = () => {
   const [desktopImages, setDesktopImages] = useState([]);
@@ -90,6 +91,7 @@ export const Home = () => {
       </div> */}
 
       {/* Video Reels section */}
+      <Categories />
       <GenderCollections />
       <PriceCategories />
       <WhatsappButton />

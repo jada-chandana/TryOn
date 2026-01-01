@@ -23,12 +23,15 @@ import InvalidOrder from "./InvalidOrder";
 import Products from "./Products";
 import PaymentsLogos from "./PaymentsLogos";
 import Profile from './Profile';
+import PrivacyPolicy from './PrivacyPolicy';
+import TermsConditions from './TermsConditions';
 import "./App.css";
+
 
 function App() {
   const dispatch = useDispatch();
 
-  // 🔐 Restore user session on refresh
+  //  Restore user session on refresh
   useEffect(() => {
     dispatch(fetchProfile());
   }, [dispatch]);
@@ -68,7 +71,9 @@ function App() {
 
           <Route path="/Invalid" element={<InvalidOrder />} />
           <Route path="/collections/:priceLimit" element={<HomeItems />} />
-
+          
+          <Route path="/PrivacyPolicy" element={<PrivacyPolicy />} />
+          <Route path="/Terms-Conditions" element={<TermsConditions />} />
           {/* Home */}
           <Route
             path="/Home"

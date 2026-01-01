@@ -27,6 +27,12 @@ export default function ProductDetails() {
   const [startPos, setStartPos] = useState({ x: 0, y: 0 });
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
 
+  /* ================= HOVER PREVIEW ZOOM ================= */
+  const [showPreview, setShowPreview] = useState(false);
+  const [imgRect, setImgRect] = useState(null);
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
+  const ZOOM_FACTOR = 2.5;
+
   useEffect(() => {
     const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct") || "null");
 
@@ -180,22 +186,49 @@ export default function ProductDetails() {
 
           {/* LEFT MEDIA */}
           <div className="pd-media">
-            <div className="pd-image-wrapper">
+            <div
+              className="pd-image-wrapper"
+              onMouseEnter={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                setImgRect(rect);
+                setShowPreview(true);
+              }}
+              onMouseLeave={() => {
+                setShowPreview(false);
+                setImgRect(null);
+              }}
+              onMouseMove={(e) => {
+                if (!imgRect) return;
+
+                const x = Math.min(
+                  Math.max(e.clientX - imgRect.left, 0),
+                  imgRect.width
+                );
+                const y = Math.min(
+                  Math.max(e.clientY - imgRect.top, 0),
+                  imgRect.height
+                );
+
+                setCursorPos({ x, y });
+              }}
+            >
               <button className="pd-main-prev" onClick={showPrevImage}>❮</button>
 
               <img
                 src={mainImage}
                 alt={product.name}
                 className="pd-image"
+                draggable={false}
                 onClick={() => {
                   setZoomOpen(true);
                   resetZoom();
                 }}
-                style={{ cursor: "zoom-in" }}
               />
 
               <button className="pd-main-next" onClick={showNextImage}>❯</button>
             </div>
+
+
 
             {/* THUMBNAILS */}
             <div className="pd-thumbnails">
@@ -214,6 +247,9 @@ export default function ProductDetails() {
               ))}
             </div>
           </div>
+          
+
+
 
           {/* RIGHT SIDE INFO */}
           <div className="pd-info">
@@ -298,6 +334,29 @@ export default function ProductDetails() {
             </div>
           </div>
         </div>
+
+        {/* HOVER ZOOM PREVIEW (FIXED, NO FLICKER) */}
+{showPreview && imgRect && (
+  <div
+    className="pd-zoom-preview"
+    style={{
+      top: imgRect.top +5,
+      left: imgRect.right + 40,
+      width: imgRect.width,
+      height: imgRect.height,
+    }}
+  >
+    <div
+      className="pd-zoom-preview-img"
+      style={{
+        backgroundImage: `url(${mainImage})`,
+        backgroundSize: `${imgRect.width * ZOOM_FACTOR}px ${imgRect.height * ZOOM_FACTOR}px`,
+        backgroundPosition: `${-cursorPos.x * (ZOOM_FACTOR - 1)}px ${-cursorPos.y * (ZOOM_FACTOR - 1)}px`,
+      }}
+    />
+  </div>
+)}
+
       </div>
 
       {/* FULLSCREEN ZOOM */}
@@ -323,6 +382,13 @@ export default function ProductDetails() {
             <button onClick={() => setZoomLevel((z) => Math.max(z - 0.3, 1))}>-</button>
             <button className="zoom-reset-btn" onClick={resetZoom}>Clear</button>
           </div>
+          {/* ❌ CLOSE BUTTON */}
+          <button
+            className="zoom-close"
+            onClick={() => setZoomOpen(false)}
+          >
+            ✕
+          </button>
 
           {/* DRAGGABLE IMAGE */}
           <img
