@@ -1,5 +1,5 @@
 .categories-section {
-  padding: clamp(24px, 4vw, 40px) 20px;
+  padding: 40px 20px;
   background: #fff;
 }
 
@@ -8,20 +8,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 2vw, 16px);
-  margin-top: clamp(-60px, -10vw, -130px);
-  flex-wrap: wrap;
-  text-align: center;
+  gap: 16px;
+  margin-top: -130px;
 }
 
 .categories-heading h2 {
-  font-size: clamp(24px, 4vw, 40px);
+  font-size: 40px;
   font-weight: 600;
+  margin-top: 35px;
   color: hsl(248, 70%, 52%);
 }
 
 .categories-heading .line {
-  width: clamp(40px, 8vw, 80px);
+  width: 80px;
   height: 1px;
   background: #4a235a;
 }
@@ -30,21 +29,19 @@
 .categories-list {
   display: flex;
   justify-content: center;
-  gap: clamp(24px, 6vw, 90px);
+  gap: 90px;
   flex-wrap: wrap;
-  margin-top: 30px;
 }
 
 /* ===== Single Item ===== */
 .category-item {
   text-align: center;
   cursor: pointer;
-  flex-shrink: 0;
 }
 
 .category-img {
-  width: clamp(90px, 14vw, 140px);
-  height: clamp(90px, 14vw, 140px);
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
@@ -63,16 +60,9 @@
 
 .category-item p {
   margin-top: 10px;
-  font-size: clamp(12px, 2vw, 14px);
+  font-size: 14px;
   color: #4a235a;
-  font-weight: 700;
-}
-
-/* ===== Tablet View ===== */
-@media (max-width: 1024px) {
-  .categories-list {
-    gap: 40px;
-  }
+  font-weight: 1000;
 }
 
 /* ===== Mobile View ===== */
@@ -81,22 +71,20 @@
     justify-content: flex-start;
     overflow-x: auto;
     flex-wrap: nowrap;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
   }
 
-  /* Hide scrollbar */
+  .category-img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .category-item p {
+    font-size: 13px;
+  }
+
+  /* Hide scrollbar (optional) */
   .categories-list::-webkit-scrollbar {
     display: none;
-  }
-}
-
-/* ===== Small Mobile ===== */
-@media (max-width: 480px) {
-  .categories-heading {
-    margin-top: -40px;
-  }
-
-  .categories-list {
-    gap: 20px;
   }
 }

@@ -1,160 +1,129 @@
 
 /* =========================
-   Gender Section Layout
+   Gifting Header
 ========================= */
 
 .gifting-content {
   text-align: center;
-  padding: 10px;
-  margin-top: -20px;
+ 
   background: #D9C199;
 }
 
 .gifting-content h1 {
-  font-size: 36px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 400;
   color: #111;
-  margin-bottom: 12px;
-  letter-spacing: 0.8px;
+ 
 }
 
 .gifting-content p {
-  font-size: 16px;
-  line-height: 1.7;
-  color: #666;
-  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555;
+  max-width: 640px;
   margin: 0 auto;
 }
 
+/* =========================
+   Grid Layout
+========================= */
 
 .gender-section {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
-  padding: 32px 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-  margin-top: -40px;
+  gap: 48px;
+  padding: 20px 10px;
+  background: #fff;
 }
-
 
 /* =========================
    Card
 ========================= */
 
-
-
 .gender-card {
-  border-radius: 22px;
-  display: flex;
-  flex-direction: column;          /* 🔥 stack items vertically */
-  align-items: center;
-  justify-content: center;
-  padding: 28px;
+  width: 100%;
+  height: 300px;
+  border-radius: 24px;
   overflow: hidden;
-  min-height: 220px;
-  text-align: center;
-  gap: 16px;
+  background: bisque;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.gender-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   Image
+========================= */
+
+.gender-img {
+  
+  width: 100%;
+  height: 260px;              /* 🔥 balanced height */
+  object-fit: cover;;
+}
+
 
 /* =========================
    Text
 ========================= */
 
 .gender-text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  padding: 0px;
+  text-align: center;
 }
 
 .gender-text h2 {
-  font-size: 20px;
-  font-family:monospace;
+  font-size: 19px;
+  font-family: monospace;
+  color: #111;
   margin-top: -15px;
 }
 
 .gender-text button {
-  background: none;
-  color: black;
-  border: 1px solid #000;
-  padding: 8px 18px;
+  background: transparent;
+  color: #111;
+  border: 1px solid #111;
+  padding: 9px 22px;
   border-radius: 25px;
   cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
 }
 
 .gender-text button:hover {
-  background: none;
-
+  background: #111;
+  color: #fff;
 }
 
 /* =========================
-   Image (ONLY image grows)
-============================ */
-
- .gender-img {
-    width: 280px;
-    margin-top: 10px;
-    height: 200px;
-   
-  }
-
-.gender-img:hover {
-  transform: translateY(6px) scale(1.05);  
-}
-
-/* =========================
-   📱 Tablet & Mobile
+   Responsive
 ========================= */
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  .gender-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gender-img {
+    height: 260px;
+  }
+}
+
+@media (max-width: 600px) {
   .gender-section {
     grid-template-columns: 1fr;
-    padding: 24px 16px;
-  }
-
-  .gender-card {
-    padding: 22px;
-  }
-
-  .gender-text h2 {
-    font-size: 26px;
+    padding: 28px 16px;
   }
 
   .gender-img {
-    width: 140px;
+    height: 230px;
   }
-}
-/* =========================
-   📱 Small Mobile
-========================= */
-
-@media (max-width: 360px) {
-  .gender-card {
-    flex-direction: column;
-    text-align: center;
+    .gender-section {
+    grid-template-columns: repeat(2, 1fr); /* 🔥 2 per row */
     gap: 16px;
-        grid-template-columns: repeat(2, 1fr); /* side by side */
-
-  }
-
-  .gender-text {
-    align-items: center;
-  }
-
-  .gender-img {
-    width: 280px;
-    margin-top: 10px;
-    height: 430px;
-  }
-}
-
-/* =========================
-   💻 Large Screens
-========================= */
-
-@media (min-width: 1200px) {
-  .gender-img {
-    width: 170px;
   }
 }

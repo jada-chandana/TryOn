@@ -177,6 +177,8 @@ export default function ProductDetails() {
 
   const stopDrag = () => setIsDragging(false);
 
+  const LENS_SIZE = 150; // smaller lens (try 100–140)
+
   return (
     <div className="pd-page">
       <div className="pd-container">
@@ -184,7 +186,8 @@ export default function ProductDetails() {
 
         <div className="pd-grid">
 
-          {/* LEFT MEDIA */}
+          
+{/* LEFT MEDIA */}
           <div className="pd-media">
             <div
               className="pd-image-wrapper"
@@ -200,14 +203,14 @@ export default function ProductDetails() {
               onMouseMove={(e) => {
                 if (!imgRect) return;
 
-                const x = Math.min(
-                  Math.max(e.clientX - imgRect.left, 0),
-                  imgRect.width
-                );
-                const y = Math.min(
-                  Math.max(e.clientY - imgRect.top, 0),
-                  imgRect.height
-                );
+                const half = LENS_SIZE / 2;
+
+                let x = e.clientX - imgRect.left;
+                let y = e.clientY - imgRect.top;
+
+                // 🔒 Clamp so lens follows cursor exactly & stays inside image
+                x = Math.max(half, Math.min(x, imgRect.width - half));
+                y = Math.max(half, Math.min(y, imgRect.height - half));
 
                 setCursorPos({ x, y });
               }}
@@ -226,8 +229,19 @@ export default function ProductDetails() {
               />
 
               <button className="pd-main-next" onClick={showNextImage}>❯</button>
-            </div>
 
+              {showPreview && imgRect && (
+                <div
+                  className="pd-zoom-lens"
+                  style={{
+                    width: LENS_SIZE,
+                    height: LENS_SIZE,
+                    left: cursorPos.x - LENS_SIZE / 2,
+                    top: cursorPos.y - LENS_SIZE / 2,
+                  }}
+                />
+              )}
+            </div>
 
 
             {/* THUMBNAILS */}
@@ -340,10 +354,10 @@ export default function ProductDetails() {
   <div
     className="pd-zoom-preview"
     style={{
-      top: imgRect.top +5,
-      left: imgRect.right + 40,
-      width: imgRect.width,
-      height: imgRect.height,
+      top: imgRect.top,
+      left: imgRect.right + 30,
+      width: imgRect.width *1.4,
+      height: imgRect.height *1.1,
     }}
   >
     <div
